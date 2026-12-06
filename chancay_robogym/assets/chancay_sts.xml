@@ -1,0 +1,442 @@
+<mujoco model="chancay_port_sts_robogym">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="auto"/>
+  <option timestep="0.005" gravity="0 0 -9.81" integrator="RK4" iterations="50"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720" elevation="-18" azimuth="132"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <headlight diffuse="0.52 0.56 0.62" ambient="0.32 0.35 0.40" specular="0.25 0.25 0.28"/>
+    <map fogstart="0.45" fogend="1.8" znear="0.004" zfar="12.0"/>
+    <rgba fog="0.74 0.85 0.95 1" haze="0.80 0.89 0.97 1"/>
+  </visual>
+
+  <asset>
+    <!-- Coastal Peruvian skybox & textures -->
+    <texture name="tex_sky" type="skybox" builtin="gradient"
+             rgb1="0.36 0.67 0.94" rgb2="0.87 0.94 0.99" width="512" height="512"/>
+    <texture name="tex_ocean" type="2d" builtin="checker"
+             rgb1="0.04 0.23 0.39" rgb2="0.06 0.28 0.46" width="256" height="256" mark="none"/>
+    <texture name="tex_quay" type="2d" builtin="checker"
+             rgb1="0.26 0.28 0.31" rgb2="0.28 0.30 0.33" width="256" height="256" mark="none"/>
+    <texture name="tex_hazard" type="2d" builtin="checker"
+             rgb1="0.96 0.76 0.05" rgb2="0.11 0.11 0.13" width="128" height="128"/>
+    <texture name="tex_yard" type="2d" builtin="checker"
+             rgb1="0.33 0.35 0.38" rgb2="0.36 0.38 0.41" width="256" height="256"/>
+
+    <!-- Environment materials -->
+    <material name="mat_ocean" texture="tex_ocean" texrepeat="24 24"
+              reflectance="0.32" shininess="0.85" specular="0.55"/>
+    <material name="mat_quay" texture="tex_quay" texrepeat="16 10"
+              reflectance="0.04" shininess="0.15" specular="0.15"/>
+    <material name="mat_yard" texture="tex_yard" texrepeat="20 12"
+              reflectance="0.03" shininess="0.12"/>
+    <material name="mat_hazard" texture="tex_hazard" texrepeat="42 1"
+              shininess="0.25" specular="0.2"/>
+    <material name="mat_concrete" rgba="0.52 0.54 0.56 1" shininess="0.1" specular="0.1"/>
+    <material name="mat_lane_white" rgba="0.90 0.93 0.96 1" shininess="0.15"/>
+    <material name="mat_lane_cyan" rgba="0.08 0.74 0.88 1" emission="0.18" shininess="0.4"/>
+
+    <!-- Iconic Chancay ZPMC STS Crane materials (COSCO Blue + Marine White + Safety Yellow) -->
+    <material name="mat_crane_blue" rgba="0.05 0.33 0.66 1" specular="0.55" shininess="0.55"/>
+    <material name="mat_crane_blue_dark" rgba="0.03 0.22 0.46 1" specular="0.45" shininess="0.5"/>
+    <material name="mat_crane_white" rgba="0.93 0.95 0.98 1" specular="0.45" shininess="0.5"/>
+    <material name="mat_spreader_yellow" rgba="0.98 0.74 0.04 1" specular="0.55" shininess="0.6"/>
+    <material name="mat_steel_dark" rgba="0.15 0.17 0.20 1" specular="0.55" shininess="0.65"/>
+    <material name="mat_rail" rgba="0.42 0.45 0.50 1" specular="0.80" shininess="0.85"/>
+    <material name="mat_glass" rgba="0.12 0.28 0.42 0.85" specular="0.9" shininess="0.95"/>
+
+    <!-- Ship materials -->
+    <material name="mat_hull_navy" rgba="0.08 0.14 0.24 1" specular="0.3" shininess="0.35"/>
+    <material name="mat_hull_red" rgba="0.60 0.14 0.13 1" specular="0.25" shininess="0.3"/>
+    <material name="mat_ship_deck" rgba="0.23 0.26 0.30 1" shininess="0.2"/>
+    <material name="mat_rubber" rgba="0.09 0.09 0.10 1" shininess="0.1"/>
+
+    <!-- Chancay Autonomous Electric Truck (DCV / AGV) materials -->
+    <material name="mat_agv_body" rgba="0.92 0.95 0.98 1" specular="0.6" shininess="0.7"/>
+    <material name="mat_agv_chassis" rgba="0.14 0.16 0.19 1" specular="0.4" shininess="0.45"/>
+    <material name="mat_agv_cyan" rgba="0.02 0.86 0.96 1" emission="0.45" shininess="0.8"/>
+    <material name="mat_beacon_red" rgba="0.95 0.18 0.12 1" emission="0.65"/>
+    <material name="mat_beacon_amber" rgba="0.98 0.65 0.05 1" emission="0.55"/>
+    <material name="mat_beacon_green" rgba="0.08 0.95 0.42 1" emission="0.65"/>
+    <material name="mat_wind_arrow" rgba="0.10 0.88 1.00 0.82" emission="0.35"/>
+
+    <!-- Shipping Container Fleet Palette -->
+    <material name="mat_cont_active" rgba="0.95 0.35 0.10 1" specular="0.35" shininess="0.45"/>
+    <material name="mat_cont_active_stripe" rgba="0.98 0.94 0.88 1" specular="0.3"/>
+    <material name="mat_cont_blue" rgba="0.07 0.30 0.60 1" specular="0.3" shininess="0.35"/>
+    <material name="mat_cont_teal" rgba="0.10 0.54 0.66 1" specular="0.3" shininess="0.35"/>
+    <material name="mat_cont_green" rgba="0.09 0.44 0.27 1" specular="0.3" shininess="0.35"/>
+    <material name="mat_cont_red" rgba="0.72 0.16 0.18 1" specular="0.3" shininess="0.35"/>
+    <material name="mat_cont_gold" rgba="0.88 0.62 0.10 1" specular="0.3" shininess="0.35"/>
+    <material name="mat_cont_silver" rgba="0.82 0.86 0.90 1" specular="0.35" shininess="0.4"/>
+  </asset>
+
+  <worldbody>
+    <!-- Sunlight (Peruvian Pacific coast bright directional lighting) -->
+    <light name="sun_main" directional="true" pos="25 -25 55" dir="-0.42 0.45 -0.78"
+           diffuse="0.98 0.95 0.90" specular="0.45 0.44 0.40" castshadow="true"/>
+    <light name="sky_fill" directional="true" pos="-30 30 40" dir="0.45 -0.45 -0.75"
+           diffuse="0.34 0.44 0.56" specular="0.1 0.12 0.15" castshadow="false"/>
+
+    <!-- =============================================================== -->
+    <!-- CAMERAS FOR CINEMATIC RENDERING & REAL-TIME ROBOT TELEMETRY     -->
+    <!-- =============================================================== -->
+    <camera name="hero_port" pos="-24.0 -22.0 18.5" xyaxes="0.68 -0.73 0.0 0.27 0.25 0.93" fovy="46"/>
+    <camera name="side_profile" pos="26.5 1.8 11.8" xyaxes="0.0 1.0 0.0 -0.07 0.0 0.997" fovy="48"/>
+    <camera name="agv_landing" pos="-13.5 17.5 6.8" xyaxes="-0.46 -0.89 0.0 0.16 -0.08 0.98" fovy="46"/>
+    <camera name="aerial_twin" pos="-26.0 29.0 34.0" xyaxes="-0.72 -0.69 0.0 0.414 -0.432 0.804" fovy="48"/>
+    <camera name="quay_front" pos="22.0 -18.0 15.0" xyaxes="0.67 0.74 0.0 -0.17 0.15 0.97" fovy="46"/>
+
+    <!-- =============================================================== -->
+    <!-- PACIFIC OCEAN & QUAY APRON (MUELLE MEGAPUERTO DE CHANCAY)       -->
+    <!-- =============================================================== -->
+    <!-- Pacific Ocean plane (Y < 0, Z = -3.8m) -->
+    <geom name="pacific_ocean" type="box" pos="0 -72 -4.0" size="160 74 0.2"
+          material="mat_ocean" contype="0" conaffinity="0"/>
+
+    <!-- Concrete Quay Apron (Y >= 0, Z = 0.0m top surface) -->
+    <geom name="quay_col" type="box" pos="0 28 -2.5" size="95 28 2.5"
+          material="mat_quay" contype="1" conaffinity="1"/>
+    <!-- Concrete Quay Edge Coping Wall -->
+    <geom name="quay_cope" type="box" pos="0 0.35 -2.2" size="95 0.45 2.22"
+          material="mat_concrete" contype="0" conaffinity="0"/>
+    <!-- Yellow/Black Safety Hazard Stripe along Quay Edge -->
+    <geom name="quay_hazard_stripe" type="box" pos="0 0.40 0.025" size="55 0.35 0.015"
+          material="mat_hazard" contype="0" conaffinity="0"/>
+
+    <!-- Quay Rubber Fenders & Yellow Mooring Bollards -->
+    <geom name="fender_1" type="box" pos="-18 -0.25 -1.1" size="0.45 0.25 1.0" material="mat_rubber" contype="0" conaffinity="0"/>
+    <geom name="fender_2" type="box" pos="-9 -0.25 -1.1" size="0.45 0.25 1.0" material="mat_rubber" contype="0" conaffinity="0"/>
+    <geom name="fender_3" type="box" pos="0 -0.25 -1.1" size="0.45 0.25 1.0" material="mat_rubber" contype="0" conaffinity="0"/>
+    <geom name="fender_4" type="box" pos="9 -0.25 -1.1" size="0.45 0.25 1.0" material="mat_rubber" contype="0" conaffinity="0"/>
+    <geom name="fender_5" type="box" pos="18 -0.25 -1.1" size="0.45 0.25 1.0" material="mat_rubber" contype="0" conaffinity="0"/>
+
+    <geom name="bollard_1" type="cylinder" pos="-14 0.55 0.32" size="0.22 0.32" material="mat_spreader_yellow" contype="0" conaffinity="0"/>
+    <geom name="bollard_2" type="cylinder" pos="-4 0.55 0.32" size="0.22 0.32" material="mat_spreader_yellow" contype="0" conaffinity="0"/>
+    <geom name="bollard_3" type="cylinder" pos="6 0.55 0.32" size="0.22 0.32" material="mat_spreader_yellow" contype="0" conaffinity="0"/>
+    <geom name="bollard_4" type="cylinder" pos="16 0.55 0.32" size="0.22 0.32" material="mat_spreader_yellow" contype="0" conaffinity="0"/>
+
+    <!-- Steel STS Crane Rails (Waterside Y=1.8m, Landside Y=19.8m) -->
+    <geom name="rail_waterside" type="box" pos="0 1.8 0.08" size="65 0.22 0.08" material="mat_rail" contype="0" conaffinity="0"/>
+    <geom name="rail_landside" type="box" pos="0 19.8 0.08" size="65 0.22 0.08" material="mat_rail" contype="0" conaffinity="0"/>
+
+    <!-- Autonomous DCV / AGV Transfer Lanes (Y = 5.5m to 16.0m) -->
+    <geom name="lane_line_1" type="box" pos="0 5.5 0.015" size="55 0.09 0.01" material="mat_lane_white" contype="0" conaffinity="0"/>
+    <geom name="lane_line_2" type="box" pos="0 8.5 0.015" size="55 0.09 0.01" material="mat_lane_cyan" contype="0" conaffinity="0"/>
+    <geom name="lane_line_3" type="box" pos="0 12.5 0.015" size="55 0.09 0.01" material="mat_lane_cyan" contype="0" conaffinity="0"/>
+    <geom name="lane_line_4" type="box" pos="0 15.8 0.015" size="55 0.09 0.01" material="mat_lane_white" contype="0" conaffinity="0"/>
+
+    <!-- Automated Container Yard Apron (Y > 22m) -->
+    <geom name="yard_apron" type="box" pos="0 38 0.005" size="75 16 0.01" material="mat_yard" contype="0" conaffinity="0"/>
+
+    <!-- Background Yard Container Stacks (Iconic Chancay Terminal Depth) -->
+    <geom name="yard_c1" type="box" pos="-15 26.5 1.3" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+    <geom name="yard_c2" type="box" pos="-15 26.5 3.9" size="3.0 1.22 1.3" material="mat_cont_teal" contype="0" conaffinity="0"/>
+    <geom name="yard_c3" type="box" pos="-8.5 26.5 1.3" size="3.0 1.22 1.3" material="mat_cont_green" contype="0" conaffinity="0"/>
+    <geom name="yard_c4" type="box" pos="-8.5 26.5 3.9" size="3.0 1.22 1.3" material="mat_cont_silver" contype="0" conaffinity="0"/>
+    <geom name="yard_c5" type="box" pos="-8.5 26.5 6.5" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+    <geom name="yard_c6" type="box" pos="2.0 26.5 1.3" size="3.0 1.22 1.3" material="mat_cont_red" contype="0" conaffinity="0"/>
+    <geom name="yard_c7" type="box" pos="2.0 26.5 3.9" size="3.0 1.22 1.3" material="mat_cont_gold" contype="0" conaffinity="0"/>
+    <geom name="yard_c8" type="box" pos="9.0 26.5 1.3" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+    <geom name="yard_c9" type="box" pos="9.0 26.5 3.9" size="3.0 1.22 1.3" material="mat_cont_green" contype="0" conaffinity="0"/>
+    <geom name="yard_c10" type="box" pos="16.0 26.5 1.3" size="3.0 1.22 1.3" material="mat_cont_teal" contype="0" conaffinity="0"/>
+    <geom name="yard_c11" type="box" pos="-12 31.0 1.3" size="3.0 1.22 1.3" material="mat_cont_gold" contype="0" conaffinity="0"/>
+    <geom name="yard_c12" type="box" pos="-12 31.0 3.9" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+    <geom name="yard_c13" type="box" pos="-4 31.0 1.3" size="3.0 1.22 1.3" material="mat_cont_silver" contype="0" conaffinity="0"/>
+    <geom name="yard_c14" type="box" pos="5 31.0 1.3" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+    <geom name="yard_c15" type="box" pos="5 31.0 3.9" size="3.0 1.22 1.3" material="mat_cont_red" contype="0" conaffinity="0"/>
+    <geom name="yard_c16" type="box" pos="13 31.0 1.3" size="3.0 1.22 1.3" material="mat_cont_green" contype="0" conaffinity="0"/>
+
+    <!-- Second Decorative Neighbor STS Crane down the Berth (X = +38m, behind side_profile cam) -->
+    <body name="neighbor_sts_crane" pos="38.0 0 0">
+      <geom type="box" pos="-6.0 1.8 11.0" size="0.45 0.55 11.0" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="6.0 1.8 11.0" size="0.45 0.55 11.0" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-6.0 19.8 11.0" size="0.45 0.55 11.0" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="6.0 19.8 11.0" size="0.45 0.55 11.0" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 1.8 16.5" size="6.5 0.5 0.5" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 19.8 16.5" size="6.5 0.5 0.5" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-6.0 10.8 21.8" size="0.45 9.5 0.55" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="6.0 10.8 21.8" size="0.45 9.5 0.55" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 2.0 21.9" size="1.4 20.5 0.6" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 10.8 33.0" size="4.5 0.6 0.6" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-6.0 1.8 21.8 -3.5 10.8 33.0" size="0.32" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="6.0 1.8 21.8 3.5 10.8 33.0" size="0.32" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-6.0 19.8 21.8 -3.5 10.8 33.0" size="0.32" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="6.0 19.8 21.8 3.5 10.8 33.0" size="0.32" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="0 10.8 33.0 0 -17.5 22.0" size="0.12" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="0 10.8 33.0 0 22.0 22.0" size="0.12" material="mat_steel_dark" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- =============================================================== -->
+    <!-- CONTAINER VESSEL ("COSCO CHANCAY") BERTHED AT QUAY (Y < -1.0m)  -->
+    <!-- =============================================================== -->
+    <body name="cosco_vessel" pos="0 -10.5 0">
+      <!-- Ship Hull & Crimson Antifouling Waterline -->
+      <geom name="vessel_hull_lower" type="box" pos="0 0 -3.2" size="36.0 8.8 1.2" material="mat_hull_red" contype="0" conaffinity="0"/>
+      <geom name="vessel_hull_upper" type="box" pos="0 0 -0.2" size="36.0 9.0 1.9" material="mat_hull_navy" contype="0" conaffinity="0"/>
+      <!-- Bow Taper -->
+      <geom name="vessel_bow_lower" type="cylinder" pos="36.0 0 -3.2" size="8.6 1.2" material="mat_hull_red" contype="0" conaffinity="0"/>
+      <geom name="vessel_bow" type="cylinder" pos="36.0 0 -0.2" size="8.8 1.9" material="mat_hull_navy" contype="0" conaffinity="0"/>
+      <!-- Deck Hatch Cover (Collision-enabled so container cannot clip through ship deck) -->
+      <geom name="ship_deck_col" type="box" pos="0 0 1.85" size="34.0 8.4 0.15" material="mat_ship_deck" contype="1" conaffinity="1"/>
+      <!-- White Ship Bridge / Superstructure (at X = -27m for dramatic backdrop) -->
+      <geom name="vessel_bridge_1" type="box" pos="-27.5 0 7.5" size="4.2 7.5 5.5" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="vessel_bridge_2" type="box" pos="-27.0 0 14.5" size="3.0 8.5 1.8" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="vessel_bridge_win" type="box" pos="-24.1 0 14.8" size="0.18 7.8 0.75" material="mat_glass" contype="0" conaffinity="0"/>
+      <geom name="vessel_funnel" type="box" pos="-30.0 0 15.2" size="1.4 1.6 3.2" material="mat_crane_blue" contype="0" conaffinity="0"/>
+
+      <!-- SHIP CONTAINER STACKS (REAL COLLISION OBSTACLES ALONG QUAY-SIDE ROW!) -->
+      <!-- Inner Row (Y_world = -14.5m -> local y = -4.0m) -->
+      <geom name="ship_obs_in_1" type="box" pos="-6.8 -4.0 3.3" size="3.0 1.22 1.3" material="mat_cont_blue" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_in_2" type="box" pos="-6.8 -4.0 5.9" size="3.0 1.22 1.3" material="mat_cont_silver" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_in_3" type="box" pos="0.0 -4.0 3.3" size="3.0 1.22 1.3" material="mat_cont_green" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_in_4" type="box" pos="0.0 -4.0 5.9" size="3.0 1.22 1.3" material="mat_cont_blue" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_in_5" type="box" pos="6.8 -4.0 3.3" size="3.0 1.22 1.3" material="mat_cont_red" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_in_6" type="box" pos="6.8 -4.0 5.9" size="3.0 1.22 1.3" material="mat_cont_gold" contype="1" conaffinity="1"/>
+
+      <!-- Active Pickup Bay Base Stack (Y_world = -9.5m -> local y = +1.0m, 1 tier base -> top at Z=4.6m) -->
+      <geom name="ship_obs_mid_1" type="box" pos="-6.8 1.0 3.3" size="3.0 1.22 1.3" material="mat_cont_teal" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_mid_2" type="box" pos="0.0 1.0 3.3" size="3.0 1.22 1.3" material="mat_cont_blue" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_mid_3" type="box" pos="6.8 1.0 3.3" size="3.0 1.22 1.3" material="mat_cont_green" contype="1" conaffinity="1"/>
+
+      <!-- QUAY-SIDE OBSTACLE WALL (Y_world = -4.5m -> local y = +6.0m, 2 tiers high -> top at Z = 7.2m!) -->
+      <!-- The crane MUST hoist high enough to clear this 7.2m ship-edge container barrier! -->
+      <geom name="ship_obs_wall_1" type="box" pos="-6.8 6.0 3.3" size="3.0 1.22 1.3" material="mat_cont_blue" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_wall_2" type="box" pos="-6.8 6.0 5.9" size="3.0 1.22 1.3" material="mat_cont_red" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_wall_3" type="box" pos="0.0 6.0 3.3" size="3.0 1.22 1.3" material="mat_cont_gold" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_wall_4" type="box" pos="0.0 6.0 5.9" size="3.0 1.22 1.3" material="mat_cont_blue" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_wall_5" type="box" pos="6.8 6.0 3.3" size="3.0 1.22 1.3" material="mat_cont_teal" contype="1" conaffinity="1"/>
+      <geom name="ship_obs_wall_6" type="box" pos="6.8 6.0 5.9" size="3.0 1.22 1.3" material="mat_cont_silver" contype="1" conaffinity="1"/>
+
+      <!-- Decorative Fore/Aft Ship Container Stacks -->
+      <geom type="box" pos="15.0 -1.5 3.3" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="15.0 -1.5 5.9" size="3.0 1.22 1.3" material="mat_cont_green" contype="0" conaffinity="0"/>
+      <geom type="box" pos="15.0 3.5 3.3" size="3.0 1.22 1.3" material="mat_cont_red" contype="0" conaffinity="0"/>
+      <geom type="box" pos="15.0 3.5 5.9" size="3.0 1.22 1.3" material="mat_cont_gold" contype="0" conaffinity="0"/>
+      <geom type="box" pos="22.0 1.0 3.3" size="3.0 1.22 1.3" material="mat_cont_teal" contype="0" conaffinity="0"/>
+      <geom type="box" pos="22.0 1.0 5.9" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-15.5 1.0 3.3" size="3.0 1.22 1.3" material="mat_cont_silver" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-15.5 1.0 5.9" size="3.0 1.22 1.3" material="mat_cont_blue" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-15.5 5.0 3.3" size="3.0 1.22 1.3" material="mat_cont_green" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- =============================================================== -->
+    <!-- CHANCAY AUTONOMOUS ELECTRIC TRUCK (DCV / AGV) - MOCAP TARGET    -->
+    <!-- =============================================================== -->
+    <body name="agv_truck" mocap="true" pos="0.0 10.5 0.0">
+      <!-- Sleek Cab-less Electric Chassis (Chancay Smart Port DCV) -->
+      <geom name="agv_bed_col" type="box" pos="0 0 1.28" size="3.45 1.32 0.37" material="mat_agv_chassis" contype="1" conaffinity="1"/>
+      <!-- Pearl White Autonomous Cowling (Front & Rear Aero Bumpers) -->
+      <geom name="agv_front_cowl" type="box" pos="3.75 0 0.85" size="0.65 1.36 0.55" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <geom name="agv_rear_cowl" type="box" pos="-3.75 0 0.85" size="0.65 1.36 0.55" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <geom name="agv_side_skirt_l" type="box" pos="0 1.32 0.72" size="3.35 0.08 0.32" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <geom name="agv_side_skirt_r" type="box" pos="0 -1.32 0.72" size="3.35 0.08 0.32" material="mat_agv_body" contype="0" conaffinity="0"/>
+
+      <!-- Cyan Autonomous LED Accent Strips & 360-deg LiDAR Sensor Domes -->
+      <geom name="agv_led_front" type="box" pos="4.42 0 1.08" size="0.05 1.15 0.09" material="mat_agv_cyan" contype="0" conaffinity="0"/>
+      <geom name="agv_led_rear" type="box" pos="-4.42 0 1.08" size="0.05 1.15 0.09" material="mat_agv_cyan" contype="0" conaffinity="0"/>
+      <geom name="agv_lidar_front" type="cylinder" pos="3.95 0 1.52" size="0.22 0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom name="agv_lidar_ring_f" type="cylinder" pos="3.95 0 1.56" size="0.24 0.04" material="mat_agv_cyan" contype="0" conaffinity="0"/>
+      <geom name="agv_lidar_rear" type="cylinder" pos="-3.95 0 1.52" size="0.22 0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
+
+      <!-- 4 Pairs of Heavy-Duty Autonomous Electric Tires -->
+      <geom type="cylinder" pos="-2.6  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-2.6 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-1.0  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-1.0 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos=" 1.0  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos=" 1.0 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos=" 2.6  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos=" 2.6 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+
+      <!-- Dynamic Twist-Lock Corner Status Beacons & Alignment Target Pad (Z = 1.66m) -->
+      <geom name="agv_target_pad" type="box" pos="0 0 1.66" size="3.02 1.24 0.02"
+            rgba="0.02 0.85 0.95 0.55" contype="0" conaffinity="0"/>
+      <geom name="agv_beacon_fl" type="sphere" pos="3.15 1.28 1.72" size="0.18" rgba="0.98 0.65 0.05 1" contype="0" conaffinity="0"/>
+      <geom name="agv_beacon_fr" type="sphere" pos="3.15 -1.28 1.72" size="0.18" rgba="0.98 0.65 0.05 1" contype="0" conaffinity="0"/>
+      <geom name="agv_beacon_bl" type="sphere" pos="-3.15 1.28 1.72" size="0.18" rgba="0.98 0.65 0.05 1" contype="0" conaffinity="0"/>
+      <geom name="agv_beacon_br" type="sphere" pos="-3.15 -1.28 1.72" size="0.18" rgba="0.98 0.65 0.05 1" contype="0" conaffinity="0"/>
+
+      <!-- Hidden Post-TwistLock Delivered Container (shown during post-landing release animation) -->
+      <geom name="delivered_container_geom" type="box" pos="0 0 2.95" size="3.0 1.22 1.30"
+            rgba="0.95 0.35 0.10 0.0" contype="0" conaffinity="0"/>
+      <site name="agv_target_center" pos="0 0 2.95" size="0.2" rgba="0.1 1.0 0.4 0.0"/>
+    </body>
+
+    <!-- =============================================================== -->
+    <!-- 3D COASTAL WIND VECTOR INDICATOR (LIVE TELEMETRY IN SCENE)      -->
+    <!-- =============================================================== -->
+    <body name="wind_indicator" mocap="true" pos="-11.0 3.0 13.5">
+      <geom name="wind_shaft" type="capsule" fromto="0 0 0 2.5 0 0" size="0.16"
+            material="mat_wind_arrow" contype="0" conaffinity="0"/>
+      <geom name="wind_tip" type="sphere" pos="2.7 0 0" size="0.34"
+            rgba="0.98 0.85 0.12 0.92" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- =============================================================== -->
+    <!-- MAIN AUTOMATED ZPMC SHIP-TO-SHORE (STS) GANTRY CRANE            -->
+    <!-- =============================================================== -->
+    <body name="sts_gantry" pos="0 0 0">
+      <inertial pos="0 10.8 14.0" mass="80.0" diaginertia="1800 1800 1800"/>
+      <!-- DOF 1: Gantry Rail Travel along Quay (X-axis) -->
+      <joint name="gantry_x" type="slide" axis="1 0 0" range="-7.5 7.5" damping="8.0"/>
+
+      <!-- Rail Sill Beams & Motorized Bogie Wheels -->
+      <geom name="sill_water" type="box" pos="0 1.8 0.85" size="9.6 0.65 0.55" material="mat_crane_blue_dark" contype="0" conaffinity="0"/>
+      <geom name="sill_land" type="box" pos="0 19.8 0.85" size="9.6 0.65 0.55" material="mat_crane_blue_dark" contype="0" conaffinity="0"/>
+      <geom name="bogie_w1" type="box" pos="-7.5 1.8 0.38" size="1.5 0.45 0.30" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom name="bogie_w2" type="box" pos=" 7.5 1.8 0.38" size="1.5 0.45 0.30" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom name="bogie_l1" type="box" pos="-7.5 19.8 0.38" size="1.5 0.45 0.30" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom name="bogie_l2" type="box" pos=" 7.5 19.8 0.38" size="1.5 0.45 0.30" material="mat_steel_dark" contype="0" conaffinity="0"/>
+
+      <!-- 4 Towering Portal Legs (Portal clear width X = [-8.2, +8.2]m) -->
+      <geom name="leg_wl" type="box" pos="-8.8 1.8 11.4" size="0.58 0.68 10.4" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="leg_wr" type="box" pos=" 8.8 1.8 11.4" size="0.58 0.68 10.4" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="leg_ll" type="box" pos="-8.8 19.8 11.4" size="0.58 0.68 10.4" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="leg_lr" type="box" pos=" 8.8 19.8 11.4" size="0.58 0.68 10.4" material="mat_crane_blue" contype="0" conaffinity="0"/>
+
+      <!-- Portal Cross Beams (Crisp Marine White) -->
+      <geom name="portal_beam_w" type="box" pos="0 1.8 16.5" size="9.2 0.55 0.55" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="portal_beam_l" type="box" pos="0 19.8 16.5" size="9.2 0.55 0.55" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="side_girder_l" type="box" pos="-8.8 10.8 21.8" size="0.55 9.6 0.65" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="side_girder_r" type="box" pos=" 8.8 10.8 21.8" size="0.55 9.6 0.65" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="side_brace_l1" type="capsule" fromto="-8.8 1.8 10.5 -8.8 10.8 21.5" size="0.28" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="side_brace_l2" type="capsule" fromto="-8.8 19.8 10.5 -8.8 10.8 21.5" size="0.28" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="side_brace_r1" type="capsule" fromto="8.8 1.8 10.5 8.8 10.8 21.5" size="0.28" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="side_brace_r2" type="capsule" fromto="8.8 19.8 10.5 8.8 10.8 21.5" size="0.28" material="mat_crane_white" contype="0" conaffinity="0"/>
+
+      <!-- Main Twin Horizontal Boom Girders (Outreach Y=-17.5m over Ship to Backreach Y=+24.0m) -->
+      <geom name="boom_girder_l" type="box" pos="-2.3 3.2 22.1" size="0.42 20.8 0.72" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="boom_girder_r" type="box" pos=" 2.3 3.2 22.1" size="0.42 20.8 0.72" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="boom_cap_w" type="box" pos="0 -17.4 22.1" size="2.7 0.45 0.65" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="boom_cap_l" type="box" pos="0 23.8 22.1" size="2.7 0.45 0.65" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <!-- Machinery House atop Portal -->
+      <geom name="machinery_house" type="box" pos="0 13.5 24.4" size="4.8 4.2 1.7" material="mat_crane_white" contype="0" conaffinity="0"/>
+      <geom name="machinery_stripe" type="box" pos="0 13.5 24.8" size="4.86 4.26 0.42" material="mat_crane_blue" contype="0" conaffinity="0"/>
+
+      <!-- Iconic ZPMC A-Frame Apex Tower & Suspension Forestays/Backstays -->
+      <geom name="apex_beam" type="box" pos="0 9.5 34.5" size="5.2 0.65 0.65" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="apex_beacon_l" type="sphere" pos="-5.0 9.5 35.3" size="0.32" material="mat_beacon_red" contype="0" conaffinity="0"/>
+      <geom name="apex_beacon_r" type="sphere" pos=" 5.0 9.5 35.3" size="0.32" material="mat_beacon_red" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-8.8 1.8 21.8 -4.4 9.5 34.5" size="0.36" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto=" 8.8 1.8 21.8  4.4 9.5 34.5" size="0.36" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-8.8 19.8 21.8 -4.4 9.5 34.5" size="0.36" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto=" 8.8 19.8 21.8  4.4 9.5 34.5" size="0.36" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <!-- Tension Stays to Boom Tips -->
+      <geom type="capsule" fromto="-2.3 9.5 34.5 -2.3 -16.5 22.6" size="0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto=" 2.3 9.5 34.5  2.3 -16.5 22.6" size="0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-2.3 9.5 34.5 -2.3 -6.5 22.6" size="0.11" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto=" 2.3 9.5 34.5  2.3 -6.5 22.6" size="0.11" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-2.3 9.5 34.5 -2.3 23.0 22.6" size="0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto=" 2.3 9.5 34.5  2.3 23.0 22.6" size="0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
+
+      <!-- ============================================================= -->
+      <!-- HIGH-SPEED TROLLEY CARRIAGE (MOVES ALONG BOOM Y-AXIS)         -->
+      <!-- ============================================================= -->
+      <body name="sts_trolley" pos="0 0 21.0">
+        <inertial pos="0 0 0" mass="12.0" diaginertia="18 18 18"/>
+        <!-- DOF 2: Trolley Travel along Boom (Y-axis: Ship at -10m to AGV at +10.5m) -->
+        <joint name="trolley_y" type="slide" axis="0 1 0" range="-13.5 14.5" damping="2.5"/>
+
+        <geom name="trolley_frame" type="box" pos="0 0 0.35" size="2.75 1.45 0.42" material="mat_spreader_yellow" contype="0" conaffinity="0"/>
+        <geom name="trolley_winch" type="cylinder" pos="0 0 0.85" quat="0.7071 0 0.7071 0" size="0.45 1.6" material="mat_steel_dark" contype="0" conaffinity="0"/>
+        <geom name="trolley_sensor_pod" type="box" pos="0 1.48 -0.15" size="0.65 0.55 0.48" material="mat_glass" contype="0" conaffinity="0"/>
+
+        <!-- 4 Cable Sheave Anchor Sites on Trolley -->
+        <site name="sheave_fl" pos=" 2.35  1.02 -0.08" size="0.08" rgba="0.15 0.15 0.15 1"/>
+        <site name="sheave_fr" pos=" 2.35 -1.02 -0.08" size="0.08" rgba="0.15 0.15 0.15 1"/>
+        <site name="sheave_bl" pos="-2.35  1.02 -0.08" size="0.08" rgba="0.15 0.15 0.15 1"/>
+        <site name="sheave_br" pos="-2.35 -1.02 -0.08" size="0.08" rgba="0.15 0.15 0.15 1"/>
+
+        <!-- Downward-Looking Automated Optical Alignment Camera on Trolley -->
+        <camera name="spreader_cam" pos="0 0 -0.25" quat="1 0 0 0" fovy="58"/>
+
+        <!-- =========================================================== -->
+        <!-- PASSIVE 2-DOF SPHERICAL PENDULUM + VARIABLE-LENGTH HOIST    -->
+        <!-- Exact Coriolis & Inertial Coupling via Featherstone Physics -->
+        <!-- =========================================================== -->
+        <body name="pendulum_pitch" pos="0 0 -0.20">
+          <inertial pos="0 0 0" mass="0.05" diaginertia="0.02 0.02 0.02"/>
+          <!-- Passive DOF 1: Pendulum Swing along Trolley Axis (Y-Z plane, rotation around X) -->
+          <joint name="swing_y" type="hinge" axis="1 0 0" range="-0.75 0.75" damping="1.8"/>
+
+          <body name="pendulum_roll" pos="0 0 0">
+            <inertial pos="0 0 0" mass="0.05" diaginertia="0.02 0.02 0.02"/>
+            <!-- Passive DOF 2: Pendulum Swing along Gantry Axis (X-Z plane, rotation around Y) -->
+            <joint name="swing_x" type="hinge" axis="0 1 0" range="-0.75 0.75" damping="1.8"/>
+
+            <!-- ======================================================= -->
+            <!-- TELESCOPIC YELLOW SPREADER + SUSPENDED 20FT CONTAINER   -->
+            <!-- ======================================================= -->
+            <body name="spreader_load" pos="0 0 0">
+              <!-- DOF 3: Hoist Cable Length L along local -Z (Z_pivot = 20.8m) -->
+              <!-- L = 5.5m -> container bottom at Z = 12.2m (clears 7.2m obstacle easily) -->
+              <!-- L = 16.05m -> container bottom at Z = 1.65m (exact AGV flatbed height!) -->
+              <joint name="hoist_z" type="slide" axis="0 0 -1" range="3.5 17.5" damping="6.0"/>
+
+              <!-- Telescopic Automated Yellow Spreader Frame (4.0 tons) -->
+              <geom name="spreader_main" type="box" pos="0 0 -0.22" size="3.08 1.28 0.24"
+                    mass="4.0" material="mat_spreader_yellow" contype="0" conaffinity="0"/>
+              <geom name="spreader_headblock" type="box" pos="0 0 0.14" size="1.55 0.92 0.18"
+                    mass="0.5" material="mat_steel_dark" contype="0" conaffinity="0"/>
+              <!-- Spreader Flipper Guides (Corner Alignment Tabs) -->
+              <geom name="flipper_fl" type="box" pos=" 3.08  1.26 -0.45" size="0.12 0.12 0.16" mass="0.05" material="mat_steel_dark" contype="0" conaffinity="0"/>
+              <geom name="flipper_fr" type="box" pos=" 3.08 -1.26 -0.45" size="0.12 0.12 0.16" mass="0.05" material="mat_steel_dark" contype="0" conaffinity="0"/>
+              <geom name="flipper_bl" type="box" pos="-3.08  1.26 -0.45" size="0.12 0.12 0.16" mass="0.05" material="mat_steel_dark" contype="0" conaffinity="0"/>
+              <geom name="flipper_br" type="box" pos="-3.08 -1.26 -0.45" size="0.12 0.12 0.16" mass="0.05" material="mat_steel_dark" contype="0" conaffinity="0"/>
+
+              <!-- 4 Spreader Cable Attachment Sites -->
+              <site name="spreader_fl" pos=" 2.35  1.02 0.15" size="0.08" rgba="0.15 0.15 0.15 1"/>
+              <site name="spreader_fr" pos=" 2.35 -1.02 0.15" size="0.08" rgba="0.15 0.15 0.15 1"/>
+              <site name="spreader_bl" pos="-2.35  1.02 0.15" size="0.08" rgba="0.15 0.15 0.15 1"/>
+              <site name="spreader_br" pos="-2.35 -1.02 0.15" size="0.08" rgba="0.15 0.15 0.15 1"/>
+
+              <!-- Active Suspended Container (6.0m x 2.44m x 2.60m, 16 tons nominal) -->
+              <!-- Center at local z = -1.80m, Bottom at local z = -3.10m -->
+              <geom name="active_container_geom" type="box" pos="0 0 -1.80" size="3.0 1.22 1.30"
+                    mass="16.0" material="mat_cont_active" contype="1" conaffinity="1"/>
+              <!-- Crisp White Industrial Accent Stripes & Corner Castings on Active Container -->
+              <geom name="active_cont_stripe_1" type="box" pos="0 1.23 -1.80" size="2.45 0.015 0.22"
+                    mass="0.01" material="mat_cont_active_stripe" contype="0" conaffinity="0"/>
+              <geom name="active_cont_stripe_2" type="box" pos="0 -1.23 -1.80" size="2.45 0.015 0.22"
+                    mass="0.01" material="mat_cont_active_stripe" contype="0" conaffinity="0"/>
+              <geom name="active_cont_roof_mark" type="box" pos="0 0 -0.49" size="1.8 0.45 0.015"
+                    mass="0.01" material="mat_cont_active_stripe" contype="0" conaffinity="0"/>
+
+              <!-- Telemetry Sites on Container Center & Bottom -->
+              <site name="container_center" pos="0 0 -1.80" size="0.15" rgba="1 0.3 0.1 0.0"/>
+              <site name="container_bottom" pos="0 0 -3.10" size="0.15" rgba="0 1 0.5 0.0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- 4 Dynamic Visual Steel Hoist Wire Cables (Zero-Force Spatial Tendons) -->
+  <tendon>
+    <spatial name="cable_fl" width="0.042" rgba="0.14 0.16 0.19 1">
+      <site site="sheave_fl"/>
+      <site site="spreader_fl"/>
+    </spatial>
+    <spatial name="cable_fr" width="0.042" rgba="0.14 0.16 0.19 1">
+      <site site="sheave_fr"/>
+      <site site="spreader_fr"/>
+    </spatial>
+    <spatial name="cable_bl" width="0.042" rgba="0.14 0.16 0.19 1">
+      <site site="sheave_bl"/>
+      <site site="spreader_bl"/>
+    </spatial>
+    <spatial name="cable_br" width="0.042" rgba="0.14 0.16 0.19 1">
+      <site site="sheave_br"/>
+      <site site="spreader_br"/>
+    </spatial>
+  </tendon>
+
+  <!-- Industrial Velocity-Controlled Actuators (with realistic inertia & force limits) -->
+  <actuator>
+    <velocity name="act_gantry_x" joint="gantry_x" kv="220" ctrlrange="-3.5 3.5" forcerange="-450 450"/>
+    <velocity name="act_trolley_y" joint="trolley_y" kv="120" ctrlrange="-5.5 5.5" forcerange="-240 240"/>
+    <velocity name="act_hoist_z" joint="hoist_z" kv="260" ctrlrange="-3.5 3.5" forcerange="-800 800"/>
+  </actuator>
+</mujoco>
