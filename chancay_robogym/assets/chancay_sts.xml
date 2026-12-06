@@ -55,6 +55,7 @@
     <material name="mat_agv_body" rgba="0.92 0.95 0.98 1" specular="0.6" shininess="0.7"/>
     <material name="mat_agv_chassis" rgba="0.14 0.16 0.19 1" specular="0.4" shininess="0.45"/>
     <material name="mat_agv_cyan" rgba="0.02 0.86 0.96 1" emission="0.45" shininess="0.8"/>
+    <material name="mat_headlight" rgba="1.0 0.96 0.80 1" emission="0.85" shininess="0.9"/>
     <material name="mat_beacon_red" rgba="0.95 0.18 0.12 1" emission="0.65"/>
     <material name="mat_beacon_amber" rgba="0.98 0.65 0.05 1" emission="0.55"/>
     <material name="mat_beacon_green" rgba="0.08 0.95 0.42 1" emission="0.65"/>
@@ -224,22 +225,34 @@
     <!-- CHANCAY AUTONOMOUS ELECTRIC TRUCK (DCV / AGV) - MOCAP TARGET    -->
     <!-- =============================================================== -->
     <body name="agv_truck" mocap="true" pos="0.0 10.5 0.0">
-      <!-- Sleek Cab-less Electric Chassis (Chancay Smart Port DCV) -->
+      <!-- Heavy-Duty Flatbed Trailer Chassis (Collision Surface for Container) -->
       <geom name="agv_bed_col" type="box" pos="0 0 1.28" size="3.45 1.32 0.37" material="mat_agv_chassis" contype="1" conaffinity="1"/>
-      <!-- Pearl White Autonomous Cowling (Front & Rear Aero Bumpers) -->
-      <geom name="agv_front_cowl" type="box" pos="3.75 0 0.85" size="0.65 1.36 0.55" material="mat_agv_body" contype="0" conaffinity="0"/>
-      <geom name="agv_rear_cowl" type="box" pos="-3.75 0 0.85" size="0.65 1.36 0.55" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <!-- Rear Bumper & Side Skirts -->
+      <geom name="agv_rear_cowl" type="box" pos="-3.75 0 0.88" size="0.55 1.34 0.48" material="mat_agv_body" contype="0" conaffinity="0"/>
       <geom name="agv_side_skirt_l" type="box" pos="0 1.32 0.72" size="3.35 0.08 0.32" material="mat_agv_body" contype="0" conaffinity="0"/>
       <geom name="agv_side_skirt_r" type="box" pos="0 -1.32 0.72" size="3.35 0.08 0.32" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <geom name="agv_taillight_l" type="box" pos="-4.32 0.95 0.96" size="0.05 0.21 0.11" material="mat_beacon_red" contype="0" conaffinity="0"/>
+      <geom name="agv_taillight_r" type="box" pos="-4.32 -0.95 0.96" size="0.05 0.21 0.11" material="mat_beacon_red" contype="0" conaffinity="0"/>
 
-      <!-- Cyan Autonomous LED Accent Strips & 360-deg LiDAR Sensor Domes -->
-      <geom name="agv_led_front" type="box" pos="4.42 0 1.08" size="0.05 1.15 0.09" material="mat_agv_cyan" contype="0" conaffinity="0"/>
-      <geom name="agv_led_rear" type="box" pos="-4.42 0 1.08" size="0.05 1.15 0.09" material="mat_agv_cyan" contype="0" conaffinity="0"/>
-      <geom name="agv_lidar_front" type="cylinder" pos="3.95 0 1.52" size="0.22 0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
-      <geom name="agv_lidar_ring_f" type="cylinder" pos="3.95 0 1.56" size="0.24 0.04" material="mat_agv_cyan" contype="0" conaffinity="0"/>
-      <geom name="agv_lidar_rear" type="cylinder" pos="-3.95 0 1.52" size="0.22 0.14" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <!-- Port Tractor Unit & Driver Cab (+X Forward Direction, Visual-Only) -->
+      <geom name="cab_chassis" type="box" pos="4.65 0 0.96" size="1.45 1.18 0.28" material="mat_agv_chassis" contype="0" conaffinity="0"/>
+      <geom name="cab_lower" type="box" pos="4.95 0 1.85" size="1.10 1.26 0.63" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <geom name="cab_stripe" type="box" pos="4.95 0 1.66" size="1.115 1.275 0.11" material="mat_crane_blue" contype="0" conaffinity="0"/>
+      <geom name="cab_upper" type="box" pos="4.85 0 2.95" size="1.02 1.23 0.49" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <geom name="cab_spoiler" type="box" pos="4.55 0 3.58" size="0.65 1.14 0.14" material="mat_agv_body" contype="0" conaffinity="0"/>
+      <geom name="cab_lightbar" type="box" pos="5.45 0 3.54" size="0.11 0.60 0.08" material="mat_beacon_amber" contype="0" conaffinity="0"/>
+      <geom name="cab_windshield" type="box" pos="5.89 0 2.90" size="0.04 1.12 0.39" material="mat_glass" contype="0" conaffinity="0"/>
+      <geom name="cab_win_l" type="box" pos="5.05 1.24 2.92" size="0.68 0.03 0.35" material="mat_glass" contype="0" conaffinity="0"/>
+      <geom name="cab_win_r" type="box" pos="5.05 -1.24 2.92" size="0.68 0.03 0.35" material="mat_glass" contype="0" conaffinity="0"/>
+      <geom name="cab_visor" type="box" pos="5.96 0 3.36" size="0.14 1.17 0.07" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom name="cab_grille" type="box" pos="6.07 0 1.88" size="0.04 0.89 0.37" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom name="cab_bumper" type="box" pos="6.15 0 0.96" size="0.17 1.30 0.23" material="mat_agv_chassis" contype="0" conaffinity="0"/>
+      <geom name="cab_headlight_l" type="box" pos="6.28 0.92 1.04" size="0.06 0.21 0.10" material="mat_headlight" contype="0" conaffinity="0"/>
+      <geom name="cab_headlight_r" type="box" pos="6.28 -0.92 1.04" size="0.06 0.21 0.10" material="mat_headlight" contype="0" conaffinity="0"/>
+      <geom name="cab_mirror_l" type="box" pos="5.85 1.44 2.75" size="0.07 0.09 0.26" material="mat_steel_dark" contype="0" conaffinity="0"/>
+      <geom name="cab_mirror_r" type="box" pos="5.85 -1.44 2.75" size="0.07 0.09 0.26" material="mat_steel_dark" contype="0" conaffinity="0"/>
 
-      <!-- 4 Pairs of Heavy-Duty Autonomous Electric Tires -->
+      <!-- 5 Pairs of Heavy-Duty Tires (4 Trailer Axles + 1 Front Tractor Steering Axle) -->
       <geom type="cylinder" pos="-2.6  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
       <geom type="cylinder" pos="-2.6 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
       <geom type="cylinder" pos="-1.0  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
@@ -248,6 +261,8 @@
       <geom type="cylinder" pos=" 1.0 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
       <geom type="cylinder" pos=" 2.6  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
       <geom type="cylinder" pos=" 2.6 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos=" 5.05  1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos=" 5.05 -1.32 0.52" quat="0.7071 0.7071 0 0" size="0.52 0.24" material="mat_rubber" contype="0" conaffinity="0"/>
 
       <!-- Dynamic Twist-Lock Corner Status Beacons & Alignment Target Pad (Z = 1.66m) -->
       <geom name="agv_target_pad" type="box" pos="0 0 1.66" size="3.02 1.24 0.02"

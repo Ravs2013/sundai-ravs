@@ -960,13 +960,38 @@
       }
     }
 
-    // Autonomous Electric AGV Truck (Chancay DCV)
+    // Port Tractor-Trailer Truck (Chancay Smart Port Truck with Driver Cab)
     const agvGroup = new THREE.Group();
     const agvBed = box(6.9, 0.74, 2.64, 0x1f2630, { roughness: 0.55 }); setPos(agvBed, 0, 0, 1.28); agvGroup.add(agvBed);
-    const cowlF = box(1.3, 1.1, 2.72, 0xe8eff5); setPos(cowlF, 3.75, 0, 0.85); agvGroup.add(cowlF);
-    const cowlR = box(1.3, 1.1, 2.72, 0xe8eff5); setPos(cowlR, -3.75, 0, 0.85); agvGroup.add(cowlR);
-    const ledF = box(0.12, 0.16, 2.2, 0x3b82f6, { emissive: 0x2563eb, emissiveIntensity: 0.45 }); setPos(ledF, 4.44, 0, 1.08); agvGroup.add(ledF);
-    const ledR = box(0.12, 0.16, 2.2, 0x3b82f6, { emissive: 0x2563eb, emissiveIntensity: 0.45 }); setPos(ledR, -4.44, 0, 1.08); agvGroup.add(ledR);
+    const cowlR = box(1.1, 0.95, 2.68, 0xe8eff5); setPos(cowlR, -3.75, 0, 0.88); agvGroup.add(cowlR);
+    // Rear brake taillights
+    for (const ty of [-0.95, 0.95]) {
+      const tail = box(0.10, 0.22, 0.42, 0xef4444, { emissive: 0xdc2626, emissiveIntensity: 0.6 });
+      setPos(tail, -4.32, ty, 0.96); agvGroup.add(tail);
+    }
+
+    // Front Tractor Chassis Extension + Driver Cab (+X forward)
+    const tractorChassis = box(2.90, 0.56, 2.36, 0x1f2630, { roughness: 0.6 }); setPos(tractorChassis, 4.65, 0, 0.96); agvGroup.add(tractorChassis);
+    const cabLower = box(2.20, 1.26, 2.52, 0xe8eff5, { roughness: 0.35, metalness: 0.15 }); setPos(cabLower, 4.95, 0, 1.85); agvGroup.add(cabLower);
+    const cabStripe = box(2.23, 0.22, 2.55, 0x124d91, { roughness: 0.4 }); setPos(cabStripe, 4.95, 0, 1.66); agvGroup.add(cabStripe);
+    const cabUpper = box(2.04, 0.98, 2.46, 0xe8eff5, { roughness: 0.35, metalness: 0.15 }); setPos(cabUpper, 4.85, 0, 2.95); agvGroup.add(cabUpper);
+    const cabSpoiler = box(1.30, 0.28, 2.28, 0xe8eff5, { roughness: 0.35 }); setPos(cabSpoiler, 4.55, 0, 3.58); agvGroup.add(cabSpoiler);
+    const cabLightbar = box(0.22, 0.16, 1.20, 0xf59e0b, { emissive: 0xd97706, emissiveIntensity: 0.65 }); setPos(cabLightbar, 5.45, 0, 3.54); agvGroup.add(cabLightbar);
+    // Windshield, Side Windows & Sun Visor
+    const windshield = box(0.08, 0.78, 2.24, 0x102235, { roughness: 0.1, metalness: 0.7 }); setPos(windshield, 5.89, 0, 2.90); agvGroup.add(windshield);
+    for (const wy of [-1.24, 1.24]) {
+      const sideWin = box(1.35, 0.70, 0.06, 0x102235, { roughness: 0.1, metalness: 0.7 }); setPos(sideWin, 5.05, wy, 2.92); agvGroup.add(sideWin);
+      const mirrorArm = box(0.08, 0.06, 0.24, 0x1a2028); setPos(mirrorArm, 5.85, wy > 0 ? 1.32 : -1.32, 2.96); agvGroup.add(mirrorArm);
+      const mirror = box(0.14, 0.52, 0.18, 0x1a2028, { roughness: 0.3 }); setPos(mirror, 5.85, wy > 0 ? 1.44 : -1.44, 2.75); agvGroup.add(mirror);
+    }
+    const sunVisor = box(0.28, 0.14, 2.34, 0x1a2028, { roughness: 0.4 }); setPos(sunVisor, 5.96, 0, 3.36); agvGroup.add(sunVisor);
+    // Grille, Front Bumper & Headlights
+    const grille = box(0.08, 0.74, 1.78, 0x161b22, { roughness: 0.5, metalness: 0.5 }); setPos(grille, 6.07, 0, 1.88); agvGroup.add(grille);
+    const frontBumper = box(0.34, 0.46, 2.60, 0x1f2630, { roughness: 0.55 }); setPos(frontBumper, 6.15, 0, 0.96); agvGroup.add(frontBumper);
+    for (const hy of [-0.92, 0.92]) {
+      const headlight = box(0.12, 0.20, 0.42, 0xfff3c4, { emissive: 0xfde68a, emissiveIntensity: 0.9 });
+      setPos(headlight, 6.28, hy, 1.04); agvGroup.add(headlight);
+    }
 
     const targetPadMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8, emissiveIntensity: 0.25, transparent: true, opacity: 0.55 });
     const targetPad = new THREE.Mesh(new THREE.BoxGeometry(6.04, 0.05, 2.48), targetPadMat);
@@ -982,7 +1007,7 @@
     const wheelGeo = new THREE.CylinderGeometry(0.52, 0.52, 0.48, 16);
     wheelGeo.rotateX(Math.PI / 2);
     const wheelMat = new THREE.MeshStandardMaterial({ color: 0x16191d, roughness: 0.88 });
-    for (const wx of [-2.6, -1.0, 1.0, 2.6]) {
+    for (const wx of [-2.6, -1.0, 1.0, 2.6, 5.05]) {
       for (const wy of [-1.32, 1.32]) {
         const w = new THREE.Mesh(wheelGeo, wheelMat);
         setPos(w, wx, wy, 0.52);
