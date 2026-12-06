@@ -1,0 +1,36 @@
+{
+  "train_seconds": 250.7,
+  "device": "cpu",
+  "benchmark": {
+    "random": {
+      "controller": "random",
+      "episodes": 12,
+      "mean_reward": -73.18,
+      "success_rate_pct": 0.0,
+      "collision_rate_pct": 100.0,
+      "mean_max_sway_deg": 6.72,
+      "mean_final_error_cm": 2088.8,
+      "mean_cycle_time_s": 4.6
+    },
+    "naive": {
+      "controller": "naive",
+      "episodes": 12,
+      "mean_reward": -774.07,
+      "success_rate_pct": 0.0,
+      "collision_rate_pct": 0.0,
+      "mean_max_sway_deg": 44.38,
+      "mean_final_error_cm": 249.2,
+      "mean_cycle_time_s": 22.5
+    },
+    "ppo": {
+      "controller": "ppo",
+      "episodes": 15,
+      "mean_reward": 217.16,
+      "success_rate_pct": 60.0,
+      "collision_rate_pct": 0.0,
+      "mean_max_sway_deg": 11.04,
+      "mean_final_error_cm": 105.6,
+      "mean_cycle_time_s": 17.04
+    }
+  }
+}
