@@ -1,0 +1,28 @@
+[project]
+name = "chancay-robogym"
+version = "0.1.0"
+description = "Physical AI Reinforcement Learning environment for the Megapuerto de Chancay automated Ship-to-Shore (STS) gantry crane (NTT DATA RoboGYM Hack)."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "mujoco>=3.2.0",
+    "gymnasium>=1.0.0",
+    "stable-baselines3>=2.4.0",
+    "numpy>=1.26.0",
+    "torch>=2.2.0",
+    "imageio[ffmpeg]>=2.34.0",
+    "matplotlib>=3.8.0",
+    "pillow>=10.2.0",
+    "tensorboard>=2.16.0",
+    "tqdm>=4.66.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["chancay_robogym*"]
+
+[tool.setuptools.package-data]
+chancay_robogym = ["assets/*.xml"]

@@ -1,0 +1,21 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Intermediate / duplicate large files (web_*.mp4 and model checkpoints are kept)
+outputs/previews/
+outputs/baseline_naive_pid.mp4
+outputs/comparison_before_after.mp4
+outputs/trained_hero_chancay.mp4
+outputs/trained_side_profile.mp4
+outputs/demo_rollouts.pkl
+conversacion_chancay_robogym.md
