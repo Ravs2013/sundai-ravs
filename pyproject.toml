@@ -13,8 +13,6 @@ dependencies = [
     "imageio[ffmpeg]>=2.34.0",
     "matplotlib>=3.8.0",
     "pillow>=10.2.0",
-    "tensorboard>=2.16.0",
-    "tqdm>=4.66.0",
 ]
 
 [build-system]

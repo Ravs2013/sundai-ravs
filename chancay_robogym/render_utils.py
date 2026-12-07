@@ -7,7 +7,6 @@ pendulum sway sparkline, spreader optical alignment camera) onto MuJoCo renders.
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
