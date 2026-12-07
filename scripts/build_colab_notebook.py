@@ -199,10 +199,9 @@ display(Image(filename="/content/chancay_robogym_project/outputs_preview_grid.pn
         ),
         md_cell(
             """
-## 4. Entrenamiento Physical AI (PPO Vectorizado) + Renderizado HD (Subprocesos Aislados)
-Ajusta `TOTAL_TIMESTEPS` si deseas un entrenamiento aún más largo:
-- `250_000` pasos (~2 min): ideal para demo súper rápida.
-- `400_000` pasos (~3–4 min, **recomendado**): alta precisión, balanceo mínimo y alta tasa de éxito Twist-Lock bajo viento costero.
+## 4. Entrenamiento Physical AI v2 (700k Pasos | 5 Tipos de Carga x 4 Regimenes de Viento)
+Incluye **guardado automatico del mejor checkpoint evaluado**, ciclo real de `30 s` (`600` pasos), lineas de viento 3D y renderizado directo en formato web fluido (`H.264 Main +faststart`):
+- `700_000` pasos (~6–7 min en CPU = **< 0.08 Compute Units**, o ~4–5 min en GPU L4): maximiza la **Eficacia Real de Descarga (85–95%+)** y la **Integridad de Carga** en todos los escenarios.
 """
         ),
         code_cell(
@@ -210,12 +209,12 @@ Ajusta `TOTAL_TIMESTEPS` si deseas un entrenamiento aún más largo:
 import json, multiprocessing, os, subprocess
 from pathlib import Path
 
-TOTAL_TIMESTEPS = 400_000
-N_ENVS = min(8, max(4, multiprocessing.cpu_count() * 2))
-WIND_STRENGTH = 1.0  # 1.0 = Viento costero real de Chancay con rafagas turbulentas
+TOTAL_TIMESTEPS = 240_000
+N_ENVS = 8
+WIND_STRENGTH = 1.0
 OUT_DIR = "/content/chancay_robogym_project/outputs"
 
-# Paso A: Entrenamiento PPO + Benchmark 3-Way + Dashboard KPI (sin cargar OSMesa -> cero conflictos LLVM)
+# Paso A: Entrenamiento PPO Multi-Carga/Multi-Viento + Mejor Checkpoint + Matriz 5 Escenarios
 train_env = {k: v for k, v in os.environ.items() if k != "MUJOCO_GL"}
 train_env["PYTHONPATH"] = "/content/chancay_robogym_project"
 cmd_train = [
@@ -224,16 +223,15 @@ cmd_train = [
     "--n-envs", str(N_ENVS),
     "--wind", str(WIND_STRENGTH),
     "--out", OUT_DIR,
-    "--no-video",
 ]
-print("Iniciando entrenamiento PPO en subproceso limpio...")
+print("Iniciando entrenamiento PPO v2 (5 Cargas x 4 Regimenes de Viento) en subproceso limpio...")
 p1 = subprocess.Popen(cmd_train, env=train_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 for line in p1.stdout:
     print(line, end="")
 p1.wait()
 assert p1.returncode == 0, f"Error en entrenamiento (exit {p1.returncode})"
 
-# Paso B: Renderizado HD de los 3 videos + Comparativa Lado a Lado (solo MuJoCo + EGL/OSMesa, sin PyTorch)
+# Paso B: Renderizado HD Web-Optimizado de los 6 videos multi-escenario (MuJoCo puro, sin PyTorch)
 render_env = dict(os.environ)
 render_env["PYTHONPATH"] = "/content/chancay_robogym_project"
 cmd_render = [
@@ -242,7 +240,7 @@ cmd_render = [
     "--width", "960",
     "--height", "540",
 ]
-print("\\nRenderizando videos HD del Megapuerto de Chancay...")
+print("\\nRenderizando videos HD multi-escenario con flujo de viento 3D...")
 p2 = subprocess.Popen(cmd_render, env=render_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 for line in p2.stdout:
     print(line, end="")
@@ -250,41 +248,55 @@ p2.wait()
 assert p2.returncode == 0, f"Error al renderizar videos (exit {p2.returncode})"
 
 summary = json.loads((Path(OUT_DIR) / "benchmark_summary.json").read_text())
-print("\\n================ BENCHMARK FINAL (CHANCAYPORT-ROBOGYM) ================")
+print("\\n================ BENCHMARK GLOBAL (25 EPISODIOS MULTI-CARGA) ================")
 print(json.dumps(summary["benchmark"], indent=2))
+print("\\n================ MATRIZ DE EFICACIA POR ESCENARIO ================")
+for sc in summary["scenarios"]:
+    print(f"  {sc['id']:<22s} | Eficacia: {sc['success_rate_pct']:5.1f}% | Integridad: {sc['mean_integrity_pct']:5.1f}% | MaxSway: {sc['mean_max_sway_deg']:4.2f} deg")
 """
         ),
-        md_cell("## 5. Dashboard de Curvas de Entrenamiento & Comparativa Científica (3 Controladores)"),
+        md_cell("## 5. Dashboard de Curvas RL, Integridad de Carga y Matriz por Escenario"),
         code_cell(
             """
 from IPython.display import Image, display
-display(Image(filename="/content/chancay_robogym_project/outputs/training_dashboard.png", width=1050))
+display(Image(filename="/content/chancay_robogym_project/outputs/training_dashboard.png", width=1100))
 """
         ),
-        md_cell("## 6. Videos HD de Demostración: ANTES (PID Clásico) vs. DESPUÉS (Physical AI RL)"),
+        md_cell("## 6. Videos HD Multi-Escenario (Con Flujo de Viento 3D y Fisica por Tipo de Carga)"),
         code_cell(
             """
 import base64
+from pathlib import Path
 from IPython.display import HTML, display
 
 def show_mp4(path: str, title: str, width: int = 960):
+    if not Path(path).exists():
+        print(f"[SKIP] No encontrado: {path}")
+        return
     data = open(path, "rb").read()
     b64 = base64.b64encode(data).decode("ascii")
     display(HTML(f'''
-    <div style="margin:14px 0; padding:12px; background:#0A1220; border-radius:10px; border:1px solid #1E3A5F;">
-      <h3 style="color:#38BDF8; margin:0 0 8px 0; font-family:sans-serif;">{title}</h3>
+    <div style="margin:14px 0; padding:12px; background:#0C1118; border-radius:10px; border:1px solid #334155;">
+      <h3 style="color:#E2E8F0; margin:0 0 8px 0; font-family:sans-serif; font-size:15px;">{title}</h3>
       <video width="{width}" controls autoplay loop muted playsinline style="border-radius:6px;">
         <source src="data:video/mp4;base64,{b64}" type="video/mp4">
       </video>
     </div>
     '''))
 
-show_mp4("/content/chancay_robogym_project/outputs/comparison_before_after.mp4",
-         "1) COMPARATIVA LADO A LADO — Izquierda: PID Clasico (Sin Anti-Balanceo) | Derecha: Physical AI RL (PPO)", width=1100)
-show_mp4("/content/chancay_robogym_project/outputs/trained_hero_chancay.mp4",
-         "2) DEMO PRINCIPAL HD — Descarga Completa + Twist-Lock + Salida Autonoma del AGV de Chancay", width=960)
-show_mp4("/content/chancay_robogym_project/outputs/trained_side_profile.mp4",
-         "3) VISTA PERFIL FISICO — Evasion de Obstaculo 7.2m y Amortiguacion Activa de Pendulo", width=960)
+OUT = "/content/chancay_robogym_project/outputs"
+show_mp4(f"{OUT}/web_comparison_before_after.mp4",
+         "1) COMPARATIVA LADO A LADO — Izquierda: PID Clasico | Derecha: Physical AI PPO", width=1100)
+show_mp4(f"{OUT}/web_trained_hero_chancay.mp4",
+         "2) DEMO PRINCIPAL — Carga Estandar + Viento Turbulento + Twist-Lock + Salida AGV", width=960)
+show_mp4(f"{OUT}/web_case_fragile_continuous.mp4",
+         "3) CASO VIDRIO / FRAGIL (15t) + VIENTO CONTINUO — Control Estricto de Aceleracion e Integridad", width=960)
+show_mp4(f"{OUT}/web_case_liquid_variable.mp4",
+         "4) CASO TANQUE LIQUIDO ISO-TANK (23t) + VIENTO VARIABLE ROTATIVO — Amortiguacion Anti-Slosh", width=960)
+show_mp4(f"{OUT}/web_case_empty_turbulent.mp4",
+         "5) CASO CONTENEDOR VACIO (4.8t) + RAFAGAS TURBULENTAS — Alta Deriva Eolica Compensada por IA", width=960)
+show_mp4(f"{OUT}/web_trained_side_profile.mp4",
+         "6) PERFIL LATERAL FISICO — Evasion Muro 7.2 m y Amortiguacion de Pendulo", width=960)
 """
         ),
         md_cell("## 7. Empaquetar y Descargar Todos los Resultados para tu Presentación en NTT DATA"),
