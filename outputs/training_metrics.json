@@ -1,137 +1,162 @@
 [
   {
-    "timesteps": 26672,
-    "elapsed_s": 16.1,
-    "mean_reward": -162.89,
-    "success_rate_pct": 0.0,
-    "mean_max_sway_deg": 16.91,
-    "collision_rate_pct": 25.0,
-    "mean_cycle_s": 17.81
+    "timesteps": 20000,
+    "elapsed_s": 16.7,
+    "mean_reward": 97.0,
+    "success_rate_pct": 85.4,
+    "mean_integrity_pct": 60.3,
+    "mean_max_sway_deg": 25.96,
+    "collision_rate_pct": 0.0,
+    "mean_cycle_s": 22.33
   },
   {
-    "timesteps": 53344,
-    "elapsed_s": 33.3,
-    "mean_reward": -128.19,
-    "success_rate_pct": 0.0,
-    "mean_max_sway_deg": 13.65,
+    "timesteps": 40000,
+    "elapsed_s": 33.8,
+    "mean_reward": 55.08,
+    "success_rate_pct": 74.0,
+    "mean_integrity_pct": 58.2,
+    "mean_max_sway_deg": 23.88,
+    "collision_rate_pct": 0.0,
+    "mean_cycle_s": 23.05
+  },
+  {
+    "timesteps": 60000,
+    "elapsed_s": 63.3,
+    "mean_reward": 89.54,
+    "success_rate_pct": 78.0,
+    "mean_integrity_pct": 61.3,
+    "mean_max_sway_deg": 22.47,
+    "collision_rate_pct": 0.0,
+    "mean_cycle_s": 22.86
+  },
+  {
+    "timesteps": 80000,
+    "elapsed_s": 80.0,
+    "mean_reward": 179.76,
+    "success_rate_pct": 80.0,
+    "mean_integrity_pct": 62.4,
+    "mean_max_sway_deg": 20.67,
+    "collision_rate_pct": 0.0,
+    "mean_cycle_s": 21.16
+  },
+  {
+    "timesteps": 100000,
+    "elapsed_s": 107.4,
+    "mean_reward": 167.05,
+    "success_rate_pct": 82.0,
+    "mean_integrity_pct": 60.6,
+    "mean_max_sway_deg": 20.9,
     "collision_rate_pct": 0.0,
     "mean_cycle_s": 22.5
   },
   {
-    "timesteps": 80016,
-    "elapsed_s": 49.1,
-    "mean_reward": -104.15,
-    "success_rate_pct": 0.0,
-    "mean_max_sway_deg": 11.43,
-    "collision_rate_pct": 0.0,
-    "mean_cycle_s": 22.5
-  },
-  {
-    "timesteps": 106688,
-    "elapsed_s": 66.4,
-    "mean_reward": -87.56,
-    "success_rate_pct": 0.0,
-    "mean_max_sway_deg": 11.9,
-    "collision_rate_pct": 0.0,
-    "mean_cycle_s": 22.5
-  },
-  {
-    "timesteps": 133360,
-    "elapsed_s": 82.6,
-    "mean_reward": -74.57,
-    "success_rate_pct": 0.0,
-    "mean_max_sway_deg": 11.49,
-    "collision_rate_pct": 0.0,
-    "mean_cycle_s": 22.5
-  },
-  {
-    "timesteps": 160032,
-    "elapsed_s": 99.8,
-    "mean_reward": -58.7,
-    "success_rate_pct": 2.5,
-    "mean_max_sway_deg": 10.91,
-    "collision_rate_pct": 0.0,
-    "mean_cycle_s": 22.47
-  },
-  {
-    "timesteps": 186704,
-    "elapsed_s": 116.1,
-    "mean_reward": 35.02,
-    "success_rate_pct": 27.5,
-    "mean_max_sway_deg": 10.04,
+    "timesteps": 120000,
+    "elapsed_s": 124.5,
+    "mean_reward": 264.87,
+    "success_rate_pct": 90.0,
+    "mean_integrity_pct": 72.0,
+    "mean_max_sway_deg": 17.72,
     "collision_rate_pct": 0.0,
     "mean_cycle_s": 21.0
   },
   {
-    "timesteps": 213376,
-    "elapsed_s": 133.1,
-    "mean_reward": 35.52,
-    "success_rate_pct": 32.5,
-    "mean_max_sway_deg": 10.31,
+    "timesteps": 140000,
+    "elapsed_s": 151.6,
+    "mean_reward": 214.07,
+    "success_rate_pct": 80.0,
+    "mean_integrity_pct": 75.6,
+    "mean_max_sway_deg": 18.26,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 20.94
+    "mean_cycle_s": 22.05
   },
   {
-    "timesteps": 240048,
-    "elapsed_s": 149.6,
-    "mean_reward": 18.12,
-    "success_rate_pct": 30.0,
-    "mean_max_sway_deg": 10.77,
+    "timesteps": 160000,
+    "elapsed_s": 168.2,
+    "mean_reward": 301.82,
+    "success_rate_pct": 92.0,
+    "mean_integrity_pct": 75.5,
+    "mean_max_sway_deg": 15.49,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 20.93
+    "mean_cycle_s": 18.47
   },
   {
-    "timesteps": 266720,
-    "elapsed_s": 166.6,
-    "mean_reward": 86.73,
-    "success_rate_pct": 42.5,
-    "mean_max_sway_deg": 11.22,
+    "timesteps": 180000,
+    "elapsed_s": 193.0,
+    "mean_reward": 240.79,
+    "success_rate_pct": 82.0,
+    "mean_integrity_pct": 72.7,
+    "mean_max_sway_deg": 16.75,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 19.6
+    "mean_cycle_s": 20.29
   },
   {
-    "timesteps": 293392,
-    "elapsed_s": 183.1,
-    "mean_reward": 212.24,
-    "success_rate_pct": 72.5,
-    "mean_max_sway_deg": 11.23,
+    "timesteps": 200000,
+    "elapsed_s": 209.8,
+    "mean_reward": 261.37,
+    "success_rate_pct": 80.0,
+    "mean_integrity_pct": 81.4,
+    "mean_max_sway_deg": 15.24,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 16.13
+    "mean_cycle_s": 20.17
   },
   {
-    "timesteps": 320064,
-    "elapsed_s": 200.0,
-    "mean_reward": 139.56,
-    "success_rate_pct": 55.0,
-    "mean_max_sway_deg": 11.05,
+    "timesteps": 220000,
+    "elapsed_s": 235.9,
+    "mean_reward": 330.59,
+    "success_rate_pct": 90.0,
+    "mean_integrity_pct": 81.3,
+    "mean_max_sway_deg": 12.36,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 17.97
+    "mean_cycle_s": 18.32
   },
   {
-    "timesteps": 346736,
-    "elapsed_s": 216.4,
-    "mean_reward": 127.01,
-    "success_rate_pct": 50.0,
-    "mean_max_sway_deg": 10.96,
+    "timesteps": 240000,
+    "elapsed_s": 253.1,
+    "mean_reward": 355.09,
+    "success_rate_pct": 92.0,
+    "mean_integrity_pct": 86.7,
+    "mean_max_sway_deg": 12.24,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 18.12
+    "mean_cycle_s": 18.74
   },
   {
-    "timesteps": 373408,
-    "elapsed_s": 233.3,
-    "mean_reward": 202.66,
-    "success_rate_pct": 65.0,
-    "mean_max_sway_deg": 10.71,
+    "timesteps": 260000,
+    "elapsed_s": 279.1,
+    "mean_reward": 372.55,
+    "success_rate_pct": 92.0,
+    "mean_integrity_pct": 86.1,
+    "mean_max_sway_deg": 12.2,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 16.24
+    "mean_cycle_s": 17.78
   },
   {
-    "timesteps": 400080,
-    "elapsed_s": 249.3,
-    "mean_reward": 183.55,
-    "success_rate_pct": 60.0,
-    "mean_max_sway_deg": 11.08,
+    "timesteps": 280000,
+    "elapsed_s": 295.8,
+    "mean_reward": 401.89,
+    "success_rate_pct": 98.0,
+    "mean_integrity_pct": 88.0,
+    "mean_max_sway_deg": 12.34,
     "collision_rate_pct": 0.0,
-    "mean_cycle_s": 17.03
+    "mean_cycle_s": 17.07
+  },
+  {
+    "timesteps": 300000,
+    "elapsed_s": 321.2,
+    "mean_reward": 387.16,
+    "success_rate_pct": 96.0,
+    "mean_integrity_pct": 87.3,
+    "mean_max_sway_deg": 12.94,
+    "collision_rate_pct": 0.0,
+    "mean_cycle_s": 16.77
+  },
+  {
+    "timesteps": 320000,
+    "elapsed_s": 338.0,
+    "mean_reward": 372.29,
+    "success_rate_pct": 90.0,
+    "mean_integrity_pct": 87.6,
+    "mean_max_sway_deg": 12.1,
+    "collision_rate_pct": 0.0,
+    "mean_cycle_s": 17.33
   }
 ]

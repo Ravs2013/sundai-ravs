@@ -19,3 +19,9 @@ outputs/trained_hero_chancay.mp4
 outputs/trained_side_profile.mp4
 outputs/demo_rollouts.pkl
 conversacion_chancay_robogym.md
+
+# Secrets & Firebase service account keys (NEVER commit)
+*firebase-adminsdk*.json
+serviceAccountKey*.json
+.firebase/
+public/

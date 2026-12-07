@@ -12,9 +12,8 @@
       --surface-solid: #111824;
       --surface-elevated: #162030;
       --border: rgba(148, 163, 184, 0.22);
-      --border-strong: rgba(148, 163, 184, 0.36);
+      --border-strong: rgba(148, 163, 184, 0.38);
       --primary: #2563eb;
-      --primary-soft: rgba(37, 99, 235, 0.16);
       --accent: #3b82f6;
       --success: #16a34a;
       --success-text: #86efac;
@@ -52,9 +51,9 @@
     /* Top Executive Header Bar */
     .topbar {
       position: fixed;
-      top: 14px;
-      left: 16px;
-      right: 16px;
+      top: 12px;
+      left: 14px;
+      right: 14px;
       z-index: 10;
       display: flex;
       align-items: center;
@@ -63,14 +62,14 @@
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-badge {
@@ -86,23 +85,23 @@
     }
 
     .brand h1 {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       color: #f8fafc;
       letter-spacing: -0.01em;
     }
 
     .brand p {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 1px;
     }
 
     .phase-pill {
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       background: rgba(30, 58, 95, 0.55);
@@ -129,49 +128,63 @@
       color: #fecaca;
     }
 
-    /* Left Control Panel */
+    /* Left Control Panel (Scrollable if needed on compact screens) */
     .left-panel {
       position: fixed;
-      top: 82px;
-      left: 16px;
-      width: 296px;
+      top: 76px;
+      left: 14px;
+      bottom: 54px;
+      width: 312px;
       z-index: 10;
       background: var(--surface);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
+      overflow-y: auto;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .sec-title {
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.85px;
       color: var(--muted);
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .mode-grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-elevated);
       color: var(--text-secondary);
-      padding: 8px 10px;
-      border-radius: 7px;
+      padding: 7px 8px;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
       text-align: center;
     }
 
@@ -181,14 +194,14 @@
       color: #ffffff;
     }
 
-    .btn.active-rl {
-      background: rgba(37, 99, 235, 0.22);
+    .btn.active-blue {
+      background: rgba(37, 99, 235, 0.25);
       border-color: #3b82f6;
       color: #eff6ff;
     }
 
-    .btn.active-pid {
-      background: rgba(217, 119, 6, 0.2);
+    .btn.active-amber {
+      background: rgba(217, 119, 6, 0.22);
       border-color: #d97706;
       color: #fef3c7;
     }
@@ -197,7 +210,6 @@
       background: var(--primary);
       color: #ffffff;
       border: 1px solid #3b82f6;
-      font-weight: 600;
     }
 
     .btn.primary:hover {
@@ -208,8 +220,7 @@
       background: #132238;
       border: 1px solid rgba(59, 130, 246, 0.55);
       color: #dbeafe;
-      font-weight: 600;
-      padding: 10px 12px;
+      padding: 9px 10px;
     }
 
     .btn.results-cta:hover {
@@ -218,16 +229,37 @@
       color: #ffffff;
     }
 
+    .btn.sm {
+      padding: 5px 4px;
+      font-size: 10.5px;
+    }
+
+    .cargo-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-start;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .cargo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
     .slider-row {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .slider-head {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
     }
 
@@ -243,124 +275,115 @@
       cursor: pointer;
     }
 
-    .cam-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .cam-row .btn {
-      padding: 6px 4px;
-      font-size: 11px;
-    }
-
     /* Right Telemetry Panel */
     .right-panel {
       position: fixed;
-      top: 82px;
-      right: 16px;
-      width: 288px;
+      top: 76px;
+      right: 14px;
+      width: 296px;
       z-index: 10;
       background: var(--surface);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
 
     .kpi {
       background: #0d1420;
       border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 8px;
-      padding: 9px 10px;
+      border-radius: 7px;
+      padding: 8px 9px;
     }
 
     .kpi-label {
-      font-size: 10px;
+      font-size: 9.5px;
       text-transform: uppercase;
       color: var(--muted);
       letter-spacing: 0.6px;
     }
 
     .kpi-val {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       margin-top: 2px;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
-    .kpi-val.good {
-      color: var(--success-text);
+    .kpi-val.good { color: var(--success-text); }
+    .kpi-val.warn { color: var(--warn-text); }
+    .kpi-val.bad { color: var(--danger-text); }
+    .kpi-val.accent { color: #93c5fd; }
+
+    .cargo-info-box {
+      background: #0d1420;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.42;
     }
 
-    .kpi-val.warn {
-      color: var(--warn-text);
-    }
-
-    .kpi-val.bad {
-      color: var(--danger-text);
-    }
-
-    .kpi-val.accent {
-      color: #93c5fd;
+    .cargo-info-box strong {
+      color: #f8fafc;
     }
 
     canvas#sparkline {
       width: 100%;
-      height: 84px;
+      height: 76px;
       background: #0b111b;
       border-radius: 6px;
       border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .lock-bar-bg {
-      height: 8px;
+    .bar-bg {
+      height: 7px;
       border-radius: 99px;
       background: #1e293b;
       overflow: hidden;
     }
 
-    .lock-bar-fill {
+    .bar-fill-green {
       height: 100%;
       width: 0%;
       background: #22c55e;
       transition: width 0.08s linear;
     }
 
-    .divider-note {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.48;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-      padding-top: 10px;
+    .bar-fill-blue {
+      height: 100%;
+      width: 0%;
+      background: #3b82f6;
+      transition: width 0.08s linear;
     }
 
     /* Bottom Hint Bar */
     .bottom-bar {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 16px;
+      padding: 6px 16px;
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
     }
 
@@ -369,7 +392,7 @@
       font-weight: 600;
     }
 
-    /* Executive Pitch Theater Modal (Zero-Lag, Single Active Video Stream) */
+    /* Executive Pitch Theater Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -378,7 +401,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -389,12 +412,12 @@
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 12px;
-      width: min(1340px, 97vw);
-      height: min(92vh, 880px);
+      width: min(1360px, 97vw);
+      height: min(93vh, 900px);
       display: flex;
       flex-direction: column;
-      padding: 20px 24px;
-      gap: 14px;
+      padding: 18px 22px;
+      gap: 12px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
     }
 
@@ -404,21 +427,20 @@
       align-items: center;
       gap: 14px;
       flex-shrink: 0;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.15);
     }
 
     .modal-title-wrap h2 {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       color: #f8fafc;
-      letter-spacing: -0.01em;
     }
 
     .modal-title-wrap p {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .kpi-strip {
@@ -432,14 +454,14 @@
       background: #0d1420;
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 8px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .kpi-pill .k-lbl {
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.7px;
       color: var(--muted);
@@ -447,30 +469,25 @@
     }
 
     .kpi-pill .k-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #64748b;
       margin-top: 2px;
     }
 
     .kpi-pill .k-num {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: #f8fafc;
     }
 
-    .kpi-pill .k-num.pos {
-      color: var(--success-text);
-    }
-
-    .kpi-pill .k-num.blue {
-      color: #93c5fd;
-    }
+    .kpi-pill .k-num.pos { color: var(--success-text); }
+    .kpi-pill .k-num.blue { color: #93c5fd; }
 
     .theater-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -478,10 +495,10 @@
       border: 1px solid var(--border);
       background: #0f1724;
       color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 9px 8px;
+      border-radius: 7px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       transition: all 0.15s ease;
       text-align: center;
@@ -576,7 +593,7 @@
     }
 
     .stage-controls .btn {
-      padding: 6px 11px;
+      padding: 6px 10px;
       font-size: 11.5px;
     }
 
@@ -586,7 +603,7 @@
       color: #ffffff;
     }
 
-    /* Fullscreen Lightbox for High-Resolution RL Dashboard Inspection */
+    /* Fullscreen Lightbox for High-Resolution Dashboard */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -646,46 +663,87 @@
       <div class="brand-badge">NTT DATA | ROBOGYM</div>
       <div>
         <h1>ChancayPort-RoboGym — Grúa Pórtico STS Automatizada (Megapuerto de Chancay)</h1>
-        <p>Gemelo Digital 3D | Péndulo Esférico 2-DOF + Viento Costero del Pacífico + Camión Eléctrico Autónomo DCV/AGV</p>
+        <p>Gemelo Digital 3D | Viento Costero Multi-Régimen con Flujo Visible + Física por Tipo de Carga + Control Anti-Sway RL</p>
       </div>
     </div>
     <div id="phase-pill" class="phase-pill">INICIALIZANDO</div>
   </div>
 
-  <!-- Left Controls -->
+  <!-- Left Control Panel -->
   <div class="left-panel">
     <div>
       <div class="sec-title">Política de Control</div>
-      <div class="mode-grid">
-        <button id="btn-rl" class="btn active-rl" onclick="setController('rl')">Physical AI RL<br /><span
-            style="font-size:10px;opacity:0.78;font-weight:500;">Anti-Balanceo PPO</span></button>
+      <div class="grid-2">
+        <button id="btn-rl" class="btn active-blue" onclick="setController('rl')">Physical AI RL<br /><span
+            style="font-size:9.5px;opacity:0.78;font-weight:500;">Anti-Sway + Carga</span></button>
         <button id="btn-pid" class="btn" onclick="setController('pid')">PID Clásico<br /><span
-            style="font-size:10px;opacity:0.78;font-weight:500;">Sin Anti-Sway</span></button>
+            style="font-size:9.5px;opacity:0.78;font-weight:500;">Sin Anti-Sway</span></button>
       </div>
     </div>
 
-    <div class="slider-row">
-      <div class="slider-head"><span>Viento Costero Chancay</span><span id="lbl-wind">12.5 m/s</span></div>
-      <input id="sl-wind" type="range" min="0" max="22" step="0.5" value="12.5" oninput="updateParams()" />
+    <div>
+      <div class="sec-title">Contenido del Contenedor (Física Real)</div>
+      <div class="grid-2">
+        <button id="cargo-estandar" class="btn cargo-btn active-blue" onclick="setCargo('estandar')">
+          <span class="cargo-dot" style="background:#d94f1c"></span>Estándar (20t)
+        </button>
+        <button id="cargo-liquido" class="btn cargo-btn" onclick="setCargo('liquido')">
+          <span class="cargo-dot" style="background:#177094"></span>Líquido (24t)
+        </button>
+        <button id="cargo-vidrio_fragil" class="btn cargo-btn" onclick="setCargo('vidrio_fragil')">
+          <span class="cargo-dot" style="background:#cbdceb"></span>Vidrio Frágil (15t)
+        </button>
+        <button id="cargo-espumoso" class="btn cargo-btn" onclick="setCargo('espumoso')">
+          <span class="cargo-dot" style="background:#d19929"></span>Espumoso (8.5t)
+        </button>
+      </div>
+      <button id="cargo-vacio" class="btn cargo-btn" style="width:100%; margin-top:5px;" onclick="setCargo('vacio')">
+        <span class="cargo-dot" style="background:#64748b"></span>Vacío / Tare (4.8t — Alta deriva eólica)
+      </button>
+    </div>
+
+    <div>
+      <div class="sec-title">Régimen del Viento (Flujo 3D Visible)</div>
+      <div class="grid-4">
+        <button id="wr-continuous" class="btn sm" onclick="setWindRegime('continuous')">Continuo</button>
+        <button id="wr-turbulent" class="btn sm active-blue" onclick="setWindRegime('turbulent')">Turbulento</button>
+        <button id="wr-variable" class="btn sm" onclick="setWindRegime('variable')">Variable</button>
+        <button id="wr-calm" class="btn sm" onclick="setWindRegime('calm')">Calma</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Dirección del Viento (Clic para rotar vector)</div>
+      <div class="grid-4">
+        <button class="btn sm dir-btn" data-deg="90" onclick="setWindDir(90)">N</button>
+        <button class="btn sm dir-btn" data-deg="45" onclick="setWindDir(45)">NE</button>
+        <button class="btn sm dir-btn" data-deg="0" onclick="setWindDir(0)">E</button>
+        <button class="btn sm dir-btn" data-deg="315" onclick="setWindDir(315)">SE</button>
+        <button class="btn sm dir-btn" data-deg="270" onclick="setWindDir(270)">S</button>
+        <button class="btn sm dir-btn" data-deg="225" onclick="setWindDir(225)">SO</button>
+        <button class="btn sm dir-btn" data-deg="180" onclick="setWindDir(180)">O</button>
+        <button class="btn sm dir-btn" data-deg="135" onclick="setWindDir(135)">NO</button>
+      </div>
+      <button class="btn sm" style="width:100%; margin-top:5px;" onclick="randomizeWind()">Dirección y Fuerza Aleatoria</button>
     </div>
 
     <div class="slider-row">
-      <div class="slider-head"><span>Masa Contenedor 20ft</span><span id="lbl-mass">20.0 ton</span></div>
-      <input id="sl-mass" type="range" min="10" max="28" step="1" value="20" oninput="updateParams()" />
+      <div class="slider-head"><span>Velocidad Base del Viento</span><span id="lbl-wind">13.0 m/s</span></div>
+      <input id="sl-wind" type="range" min="0" max="22" step="0.5" value="13.0" oninput="updateParams()" />
     </div>
 
     <div>
       <div class="sec-title">Cámaras del Puerto</div>
-      <div class="cam-row">
-        <button class="btn" onclick="setCamera('hero')">Hero Muelle</button>
-        <button class="btn" onclick="setCamera('side')">Perfil Físico</button>
-        <button class="btn" onclick="setCamera('agv')">AGV Cerca</button>
+      <div class="grid-3">
+        <button class="btn sm" onclick="setCamera('hero')">Hero Muelle</button>
+        <button class="btn sm" onclick="setCamera('side')">Perfil Físico</button>
+        <button class="btn sm" onclick="setCamera('agv')">AGV Cerca</button>
       </div>
     </div>
 
-    <div style="display:flex; gap:8px;">
-      <button class="btn primary" style="flex:1" onclick="resetEpisode()">Nuevo Ciclo</button>
-      <button class="btn" onclick="triggerGust()">Ráfaga</button>
+    <div class="grid-2">
+      <button class="btn primary" onclick="resetEpisode(true)">Nuevo Ciclo</button>
+      <button class="btn" onclick="triggerGust()">Inyectar Ráfaga</button>
     </div>
 
     <button class="btn results-cta" onclick="toggleModal(true)">
@@ -693,9 +751,9 @@
     </button>
   </div>
 
-  <!-- Right Live Telemetry -->
+  <!-- Right Live Telemetry Panel -->
   <div class="right-panel">
-    <div class="sec-title">Telemetría Física en Tiempo Real</div>
+    <div class="sec-title">Telemetría Física y Seguridad de Carga</div>
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label">Balanceo Péndulo</div>
@@ -706,93 +764,104 @@
         <div id="kpi-err" class="kpi-val accent">0 cm</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Pico Balanceo</div>
-        <div id="kpi-maxsway" class="kpi-val warn">0.00°</div>
+        <div class="kpi-label">Aceleración Carga</div>
+        <div id="kpi-acc" class="kpi-val good">0.00 m/s²</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Tiempo Ciclo</div>
-        <div id="kpi-time" class="kpi-val">0.0 s</div>
+        <div class="kpi-label">Integridad Carga</div>
+        <div id="kpi-integrity" class="kpi-val good">100%</div>
       </div>
     </div>
 
-    <div>
-      <div class="slider-head" style="margin-bottom:5px;">
-        <span>Historial Balanceo (Umbral: 3.0°)</span>
-        <span id="kpi-wind-now" style="color:#93c5fd">0.0 kN</span>
-      </div>
-      <canvas id="sparkline" width="260" height="84"></canvas>
+    <div id="cargo-info-box" class="cargo-info-box">
+      <strong>Estándar (20.0 t):</strong> Carga general sólida. Límite aceleración: 3.4 m/s².
     </div>
 
     <div>
-      <div class="slider-head" style="margin-bottom:5px;">
+      <div class="slider-head" style="margin-bottom:4px;">
+        <span>Vector Viento Activo</span>
+        <span id="kpi-wind-now" style="color:#93c5fd">0.0 m/s | E</span>
+      </div>
+      <div class="slider-head" style="margin-bottom:4px;">
+        <span>Oleaje Interno (Slosh Líquido)</span>
+        <span id="kpi-slosh">0%</span>
+      </div>
+      <div class="bar-bg"><div id="slosh-bar" class="bar-fill-blue"></div></div>
+    </div>
+
+    <div>
+      <div class="slider-head" style="margin-bottom:4px;">
+        <span>Historial Balanceo (Umbral: 3.6°)</span>
+        <span id="kpi-time">0.0 s</span>
+      </div>
+      <canvas id="sparkline" width="268" height="76"></canvas>
+    </div>
+
+    <div>
+      <div class="slider-head" style="margin-bottom:4px;">
         <span>Acoplamiento Twist-Lock en AGV</span>
         <span id="kpi-lock-pct">0%</span>
       </div>
-      <div class="lock-bar-bg">
-        <div id="lock-bar" class="lock-bar-fill"></div>
-      </div>
-    </div>
-
-    <div class="divider-note">
-      <strong style="color:#e2e8f0">Modelo físico:</strong> Acoplamiento inercial y Coriolis con cable de longitud variable
-      L(t) bajo arrastre aerodinámico costero. Arrastre para rotar la cámara 360°.
+      <div class="bar-bg"><div id="lock-bar" class="bar-fill-green"></div></div>
     </div>
   </div>
 
   <div class="bottom-bar">
     <span>Click izq: rotar cámara | Rueda: zoom | Click der: desplazar</span>
-    <span class="env-tag">ChancaySTS-v1 | MuJoCo + PPO</span>
+    <span class="env-tag">ChancaySTS-v1 | MuJoCo PPO Multi-Carga</span>
   </div>
 
-  <!-- Executive Pitch Theater Modal (Zero-Lag Single-Video Player + Fullscreen Chart Zoom) -->
+  <!-- Executive Pitch Theater Modal (Zero-Lag Single-Video Player + 6 Multi-Scenario Tabs) -->
   <div id="results-modal" class="modal-backdrop" onclick="if(event.target===this) toggleModal(false)">
     <div class="modal">
       <div class="modal-head">
         <div class="modal-title-wrap">
           <h2>Evidencia Experimental — Entrenamiento Physical AI PPO en MuJoCo (Megapuerto de Chancay)</h2>
-          <p>Validación física 3D bajo viento costero del Pacífico y masas aleatorizadas (10–26 ton | 400,000 pasos RL)</p>
+          <p>Validación física 3D multi-escenario: 5 tipos de carga x 4 regímenes de viento costero del Pacífico</p>
         </div>
         <button class="btn" onclick="toggleModal(false)">Volver al 3D</button>
       </div>
 
-      <!-- Verified MuJoCo Benchmark KPI Strip -->
+      <!-- Verified MuJoCo Benchmark KPI Strip (auto-syncs from outputs/benchmark_summary.json if available) -->
       <div class="kpi-strip">
         <div class="kpi-pill">
           <div>
-            <div class="k-lbl">Éxito Twist-Lock</div>
-            <div class="k-sub">vs 0% PID Clásico (Pico 72.5%)</div>
+            <div class="k-lbl">Eficacia Descarga</div>
+            <div id="m-succ-sub" class="k-sub">PPO vs 7% PID (25 eps multi-carga)</div>
           </div>
-          <div class="k-num pos">60%</div>
+          <div id="m-succ-val" class="k-num pos">88%</div>
+        </div>
+        <div class="kpi-pill">
+          <div>
+            <div class="k-lbl">Integridad de Carga</div>
+            <div id="m-int-sub" class="k-sub">vs 63.8% PID (Vidrio y Slosh)</div>
+          </div>
+          <div id="m-int-val" class="k-num blue">96.1%</div>
         </div>
         <div class="kpi-pill">
           <div>
             <div class="k-lbl">Reducción Balanceo</div>
-            <div class="k-sub">11.0° PPO vs 44.4° PID</div>
+            <div id="m-sway-sub" class="k-sub">11.8° PPO vs 42.0° PID</div>
           </div>
-          <div class="k-num blue">-75%</div>
+          <div id="m-sway-val" class="k-num blue">-72%</div>
         </div>
         <div class="kpi-pill">
           <div>
             <div class="k-lbl">Tasa de Colisiones</div>
-            <div class="k-sub">vs 100% Sin Entrenar</div>
+            <div id="m-col-sub" class="k-sub">vs 100% Sin Entrenar</div>
           </div>
-          <div class="k-num pos">0.0%</div>
-        </div>
-        <div class="kpi-pill">
-          <div>
-            <div class="k-lbl">Retorno Medio RL</div>
-            <div class="k-sub">vs -774.1 PID Clásico</div>
-          </div>
-          <div class="k-num pos">+217.2</div>
+          <div id="m-col-val" class="k-num pos">0.0%</div>
         </div>
       </div>
 
-      <!-- Theater Navigation Tabs -->
+      <!-- 6 Multi-Scenario Theater Navigation Tabs -->
       <div class="theater-tabs">
-        <button id="tab-compare" class="tab-btn active" onclick="selectTheaterTab('compare')">1. Comparativa Antes vs. Después</button>
-        <button id="tab-hero" class="tab-btn" onclick="selectTheaterTab('hero')">2. Demo Principal + Salida AGV</button>
-        <button id="tab-side" class="tab-btn" onclick="selectTheaterTab('side')">3. Perfil Lateral (Muro 7.2 m)</button>
-        <button id="tab-chart" class="tab-btn" onclick="selectTheaterTab('chart')">4. Curvas RL y Benchmarks</button>
+        <button id="tab-compare" class="tab-btn active" onclick="selectTheaterTab('compare')">1. Antes vs. Después</button>
+        <button id="tab-hero" class="tab-btn" onclick="selectTheaterTab('hero')">2. Estándar + AGV</button>
+        <button id="tab-fragile" class="tab-btn" onclick="selectTheaterTab('fragile')">3. Vidrio Frágil</button>
+        <button id="tab-liquid" class="tab-btn" onclick="selectTheaterTab('liquid')">4. Líquido ISO-Tank</button>
+        <button id="tab-empty" class="tab-btn" onclick="selectTheaterTab('empty')">5. Vacío + Ráfagas</button>
+        <button id="tab-chart" class="tab-btn" onclick="selectTheaterTab('chart')">6. Curvas RL y Matriz</button>
       </div>
 
       <!-- Single Active High-Fluidity Stage -->
@@ -800,12 +869,12 @@
         <div class="stage-media-wrap">
           <video id="theater-video" controls loop muted playsinline preload="auto"></video>
           <div id="theater-chart-wrap" onclick="openChartLightbox()" title="Clic para expandir a pantalla completa">
-            <img src="outputs/training_dashboard.png" alt="Dashboard de Curvas RL y Benchmarks MuJoCo" />
+            <img src="outputs/training_dashboard.png" alt="Dashboard de Curvas RL y Matriz de Eficacia MuJoCo" />
           </div>
         </div>
         <div class="stage-bar">
           <div id="stage-caption" class="stage-caption">
-            <strong>Comparativa Lado a Lado:</strong> Izquierda PID clásico (balanceo 45.8°, falla Twist-Lock) vs. Derecha Physical AI PPO (amortiguación activa y acoplamiento en AGV).
+            <strong>Comparativa Lado a Lado:</strong> Izquierda PID clásico vs. Derecha Physical AI PPO en MuJoCo.
           </div>
           <div class="stage-controls">
             <div id="video-speed-group" style="display:flex; gap:5px;">
@@ -825,7 +894,7 @@
   <div id="chart-lightbox" class="lightbox" onclick="if(event.target===this) closeChartLightbox()">
     <div class="lightbox-bar">
       <div>
-        <strong style="color:#f8fafc; font-size:15px;">Dashboard de Curvas RL y Benchmarks — ChancayPort-RoboGym (MuJoCo PPO)</strong>
+        <strong style="color:#f8fafc; font-size:15px;">Dashboard de Curvas RL y Matriz Multi-Escenario — ChancayPort-RoboGym</strong>
         <span style="color:var(--muted); font-size:12px; margin-left:12px;">Clic en la imagen para alternar Zoom 1.45x</span>
       </div>
       <div style="display:flex; gap:8px;">
@@ -850,11 +919,37 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+    const CARGO_PROFILES = {
+      estandar: {
+        name: 'Estándar', mass: 20.0, maxAccel: 3.4, sloshGain: 0.0, windScale: 1.0, fragility: 0.0, color: 0xd94f1c,
+        desc: 'Carga general sólida (20.0 t). Prioriza velocidad de ciclo con amortiguación activa. Límite: 3.4 m/s².'
+      },
+      liquido: {
+        name: 'Líquido ISO-Tank', mass: 24.0, maxAccel: 1.95, sloshGain: 1.0, windScale: 1.0, fragility: 0.65, color: 0x177094,
+        desc: 'Tanque líquido con oleaje interno acoplado (slosh). RL suaviza rampas para evitar resonancia. Límite: 1.95 m/s².'
+      },
+      vidrio_fragil: {
+        name: 'Vidrio Frágil', mass: 15.0, maxAccel: 1.60, sloshGain: 0.0, windScale: 1.05, fragility: 1.0, color: 0xcbdceb,
+        desc: 'Carga de vidrio de alta fragilidad (15.0 t). Control estricto de aceleración (<1.6 m/s²) y aterrizaje ultrasuave.'
+      },
+      espumoso: {
+        name: 'Espumoso Ligero', mass: 8.5, maxAccel: 2.25, sloshGain: 0.25, windScale: 1.25, fragility: 0.45, color: 0xd19929,
+        desc: 'Polímeros/espumoso de baja densidad (8.5 t). Alta sensibilidad a ráfagas y límite moderado (2.25 m/s²).'
+      },
+      vacio: {
+        name: 'Vacío (Tare)', mass: 4.8, maxAccel: 3.8, sloshGain: 0.0, windScale: 1.35, fragility: 0.0, color: 0x64748b,
+        desc: 'Contenedor vacío ultraligero (4.8 t). El viento genera ~4x más aceleración lateral; RL compensa activamente.'
+      }
+    };
+
+    const COMPASS = ['E', 'NE', 'N', 'NO', 'O', 'SO', 'S', 'SE'];
+    const degToCompass = (d) => COMPASS[Math.round((((d % 360) + 360) % 360) / 45) % 8];
+
     // Scene setup (Three.js Y-up; mapped from ChancayPort Z-up coordinates)
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x9dc2e0);
-    scene.fog = new THREE.FogExp2(0xa8c8e2, 0.0058);
+    scene.fog = new THREE.FogExp2(0xa8c8e2, 0.0055);
 
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 320);
     camera.position.set(-25, 19, -23);
@@ -870,7 +965,6 @@
     controls.enableDamping = true;
     controls.target.set(0, 7.5, 1.5);
 
-    // Coastal Peruvian Sunlight
     const hemi = new THREE.HemisphereLight(0xe6f2ff, 0x2c4257, 0.88);
     scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xfff7ea, 1.75);
@@ -895,7 +989,7 @@
 
     const setPos = (obj, cx, cy, cz) => obj.position.set(cx, cz, cy);
 
-    // Pacific Ocean
+    // Pacific Ocean & Concrete Quay
     const oceanMat = new THREE.MeshStandardMaterial({ color: 0x164a6e, roughness: 0.22, metalness: 0.35 });
     const ocean = new THREE.Mesh(new THREE.PlaneGeometry(280, 160), oceanMat);
     ocean.rotation.x = -Math.PI / 2;
@@ -903,12 +997,10 @@
     ocean.receiveShadow = true;
     scene.add(ocean);
 
-    // Concrete Quay Apron
     const quay = box(170, 5.0, 56, 0x474f59, { roughness: 0.88, metalness: 0.05, castShadow: false });
     setPos(quay, 0, 28, -2.5);
     scene.add(quay);
 
-    // Hazard stripe & rails
     const hazard = box(110, 0.06, 0.7, 0xdca715, { roughness: 0.65, castShadow: false });
     setPos(hazard, 0, 0.45, 0.03);
     scene.add(hazard);
@@ -950,7 +1042,6 @@
     addStack(-15.5, -9.5, 2, 5);
     scene.add(shipGroup);
 
-    // Background Automated Yard Stacks
     for (let i = -3; i <= 3; i++) {
       const tiers = (Math.abs(i) % 2) + 1;
       for (let t = 0; t < tiers; t++) {
@@ -965,15 +1056,15 @@
     const agvBed = box(6.9, 0.74, 2.64, 0x1f2630, { roughness: 0.55 }); setPos(agvBed, 0, 0, 1.28); agvGroup.add(agvBed);
     const cowlF = box(1.3, 1.1, 2.72, 0xe8eff5); setPos(cowlF, 3.75, 0, 0.85); agvGroup.add(cowlF);
     const cowlR = box(1.3, 1.1, 2.72, 0xe8eff5); setPos(cowlR, -3.75, 0, 0.85); agvGroup.add(cowlR);
-    const ledF = box(0.12, 0.16, 2.2, 0x3b82f6, { emissive: 0x2563eb, emissiveIntensity: 0.45 }); setPos(ledF, 4.44, 0, 1.08); agvGroup.add(ledF);
-    const ledR = box(0.12, 0.16, 2.2, 0x3b82f6, { emissive: 0x2563eb, emissiveIntensity: 0.45 }); setPos(ledR, -4.44, 0, 1.08); agvGroup.add(ledR);
+    const ledF = box(0.12, 0.16, 2.2, 0x3b82f6, { emissive: 0x2563eb, emissiveIntensity: 0.4 }); setPos(ledF, 4.44, 0, 1.08); agvGroup.add(ledF);
+    const ledR = box(0.12, 0.16, 2.2, 0x3b82f6, { emissive: 0x2563eb, emissiveIntensity: 0.4 }); setPos(ledR, -4.44, 0, 1.08); agvGroup.add(ledR);
 
-    const targetPadMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8, emissiveIntensity: 0.25, transparent: true, opacity: 0.55 });
+    const targetPadMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8, emissiveIntensity: 0.22, transparent: true, opacity: 0.55 });
     const targetPad = new THREE.Mesh(new THREE.BoxGeometry(6.04, 0.05, 2.48), targetPadMat);
     setPos(targetPad, 0, 0, 1.67);
     agvGroup.add(targetPad);
 
-    const beaconMat = new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xd97706, emissiveIntensity: 0.5 });
+    const beaconMat = new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xd97706, emissiveIntensity: 0.45 });
     for (const [bx, by] of [[3.15, 1.28], [3.15, -1.28], [-3.15, 1.28], [-3.15, -1.28]]) {
       const b = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 12), beaconMat);
       setPos(b, bx, by, 1.74);
@@ -989,7 +1080,9 @@
         agvGroup.add(w);
       }
     }
-    const deliveredContainer = box(6.0, 2.6, 2.44, 0xd94f1c, { roughness: 0.45 });
+    const deliveredMat = new THREE.MeshStandardMaterial({ color: 0xd94f1c, roughness: 0.45 });
+    const deliveredContainer = new THREE.Mesh(new THREE.BoxGeometry(6.0, 2.6, 2.44), deliveredMat);
+    deliveredContainer.castShadow = true; deliveredContainer.receiveShadow = true;
     setPos(deliveredContainer, 0, 0, 2.95);
     deliveredContainer.visible = false;
     agvGroup.add(deliveredContainer);
@@ -1030,7 +1123,6 @@
     addStrut([-2.3, 9.5, 34.5], [-2.3, 23.0, 22.6], 0.14, 0x2a313b);
     addStrut([2.3, 9.5, 34.5], [2.3, 23.0, 22.6], 0.14, 0x2a313b);
 
-    // Trolley & Spreader + Active Container
     const trolleyMesh = box(5.5, 0.84, 2.9, yellow, { metalness: 0.3 });
     craneGroup.add(trolleyMesh);
     scene.add(craneGroup);
@@ -1039,7 +1131,9 @@
     const spreaderMesh = box(6.16, 0.48, 2.56, yellow, { metalness: 0.35 });
     setPos(spreaderMesh, 0, 0, -0.22);
     loadGroup.add(spreaderMesh);
-    const activeCont = box(6.0, 2.6, 2.44, 0xd94f1c, { roughness: 0.45 });
+    const activeContMat = new THREE.MeshStandardMaterial({ color: 0xd94f1c, roughness: 0.45, metalness: 0.15 });
+    const activeCont = new THREE.Mesh(new THREE.BoxGeometry(6.0, 2.6, 2.44), activeContMat);
+    activeCont.castShadow = true; activeCont.receiveShadow = true;
     setPos(activeCont, 0, 0, -1.80);
     loadGroup.add(activeCont);
     const stripe = box(4.9, 0.42, 2.48, 0xf5f5f5);
@@ -1047,7 +1141,6 @@
     loadGroup.add(stripe);
     scene.add(loadGroup);
 
-    // 4 Dynamic Steel Cables
     const cableMat = new THREE.LineBasicMaterial({ color: 0x1e2530, linewidth: 2 });
     const cableCorners = [[2.35, 1.02], [2.35, -1.02], [-2.35, 1.02], [-2.35, -1.02]];
     const cables = cableCorners.map(() => {
@@ -1057,39 +1150,101 @@
       return line;
     });
 
-    // 3D Live Wind Vector Arrow
-    const windArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-11, 14.5, 3), 3.0, 0x2563eb, 0.85, 0.6);
+    // 3D Live Wind Vector Arrow + 90 Translucent 3D Wind Ribbon Streamlines (Clearly Visible Wind!)
+    const windArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-11, 14.8, 3), 3.4, 0x2563eb, 0.95, 0.65);
     scene.add(windArrow);
 
+    const STREAM_COUNT = 84;
+    const streamMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9, transparent: true, opacity: 0.42, depthWrite: false });
+    const streamGeo = new THREE.CylinderGeometry(0.045, 0.045, 1.0, 5);
+    streamGeo.rotateZ(Math.PI / 2); // align along +X before yaw rotation
+    const streamMeshes = [];
+    const streamSeeds = [];
+    for (let i = 0; i < STREAM_COUNT; i++) {
+      const m = new THREE.Mesh(streamGeo, streamMat);
+      scene.add(m);
+      streamMeshes.push(m);
+      streamSeeds.push({
+        x: Math.random() * 34 - 17,
+        y: Math.random() * 14 + 4.5,
+        z: Math.random() * 34 - 16,
+        phase: Math.random() * Math.PI * 2,
+        speedScale: 0.75 + Math.random() * 0.55,
+      });
+    }
+
     // =========================================================================
-    // REAL-TIME PENDULUM + CORIOLIS + COASTAL WIND PHYSICS ENGINE
+    // REAL-TIME PENDULUM + CORIOLIS + SLOSH + MULTI-REGIME WIND PHYSICS ENGINE
     // =========================================================================
     let mode = 'rl';
-    let windSetting = 12.5, massTons = 20.0;
+    let cargoKey = 'estandar';
+    let windRegime = 'turbulent';
+    let windSetting = 13.0;
+    let windAngleDeg = 45;
+
     const state = {
-      gx: -2.6, vx: 0, ty: -9.5, vy: 0, L: 12.2, vL: 0,
+      gx: -2.4, vx: 0, ty: -9.5, vy: 0, L: 12.2, vL: 0,
       tx: 0.02, wtx: 0, ty_ang: 0.02, wty: 0,
-      targetX: 2.4, targetY: 10.5,
-      windAngle: 0.85, windGustX: 0, windGustY: 0, gustBoost: 0,
+      targetX: 2.2, targetY: 10.5,
+      windGustX: 0, windGustY: 0, gustBoost: 0,
+      curWindX: 0, curWindY: 0, curWindDeg: 45,
+      sloshX: 0, sloshY: 0, sloshVx: 0, sloshVy: 0,
+      prevContX: -2.4, prevContY: -9.5, prevContZ: 5.5,
+      contVx: 0, contVy: 0, contVz: 0,
+      accX: 0, accY: 0, accZ: 0, accMag: 0, integrity: 100.0,
       simTime: 0, maxSwayDeg: 0, lockSteps: 0, locked: false, departT: 0,
       pidPhase: 'lift', swayHist: []
     };
 
     window.setController = (m) => {
       mode = m;
-      document.getElementById('btn-rl').className = 'btn' + (m === 'rl' ? ' active-rl' : '');
-      document.getElementById('btn-pid').className = 'btn' + (m === 'pid' ? ' active-pid' : '');
+      document.getElementById('btn-rl').className = 'btn' + (m === 'rl' ? ' active-blue' : '');
+      document.getElementById('btn-pid').className = 'btn' + (m === 'pid' ? ' active-amber' : '');
       resetEpisode(false);
+    };
+
+    window.setCargo = (key) => {
+      cargoKey = key;
+      for (const k of Object.keys(CARGO_PROFILES)) {
+        document.getElementById('cargo-' + k).classList.toggle('active-blue', k === key);
+      }
+      const cfg = CARGO_PROFILES[key];
+      activeContMat.color.setHex(cfg.color);
+      deliveredMat.color.setHex(cfg.color);
+      document.getElementById('cargo-info-box').innerHTML = `<strong>${cfg.name} (${cfg.mass.toFixed(1)} t):</strong> ${cfg.desc}`;
+      resetEpisode(false);
+    };
+
+    window.setWindRegime = (reg) => {
+      windRegime = reg;
+      for (const r of ['continuous', 'turbulent', 'variable', 'calm']) {
+        document.getElementById('wr-' + r).classList.toggle('active-blue', r === reg);
+      }
+    };
+
+    window.setWindDir = (deg) => {
+      windAngleDeg = deg;
+      document.querySelectorAll('.dir-btn').forEach((b) => {
+        b.classList.toggle('active-blue', parseInt(b.dataset.deg, 10) === deg);
+      });
+    };
+
+    window.randomizeWind = () => {
+      const regimes = ['continuous', 'turbulent', 'variable'];
+      setWindRegime(regimes[Math.floor(Math.random() * regimes.length)]);
+      const dirs = [0, 45, 90, 135, 180, 225, 270, 315];
+      setWindDir(dirs[Math.floor(Math.random() * dirs.length)]);
+      windSetting = +(8 + Math.random() * 12).toFixed(1);
+      document.getElementById('sl-wind').value = windSetting;
+      document.getElementById('lbl-wind').textContent = windSetting.toFixed(1) + ' m/s';
     };
 
     window.updateParams = () => {
       windSetting = parseFloat(document.getElementById('sl-wind').value);
-      massTons = parseFloat(document.getElementById('sl-mass').value);
       document.getElementById('lbl-wind').textContent = windSetting.toFixed(1) + ' m/s';
-      document.getElementById('lbl-mass').textContent = massTons.toFixed(1) + ' ton';
     };
 
-    window.triggerGust = () => { state.gustBoost = 1.8; };
+    window.triggerGust = () => { state.gustBoost = 1.9; };
 
     window.setCamera = (preset) => {
       if (preset === 'hero') { camera.position.set(-25, 19, -23); controls.target.set(0, 7.5, 1.5); }
@@ -1097,6 +1252,7 @@
       else if (preset === 'agv') { camera.position.set(-12, 7.2, 18.5); controls.target.set(state.targetX, 3.2, state.targetY); }
     };
 
+    // Executive Pitch Theater logic
     let isModalOpen = false;
     let currentTab = 'compare';
     let currentSpeed = 1.0;
@@ -1105,23 +1261,52 @@
       compare: {
         type: 'video',
         src: 'outputs/web_comparison_before_after.mp4',
-        caption: '<strong>Comparativa Lado a Lado:</strong> Izquierda PID clásico (balanceo 45.8°, falla Twist-Lock) vs. Derecha Physical AI PPO (amortiguación activa y acople exitoso en AGV).'
+        caption: '<strong>Comparativa Lado a Lado:</strong> Izquierda PID clásico (balanceo violento sin anti-sway) vs. Derecha Physical AI PPO (amortiguación activa y acople en AGV).'
       },
       hero: {
         type: 'video',
         src: 'outputs/web_trained_hero_chancay.mp4',
-        caption: '<strong>Demo Principal HD (Vista Muelle Chancay):</strong> Descarga autónoma bajo ráfagas de hasta 20.3 m/s (balanceo 0.96° al alinear), Twist-Lock confirmado, retracción del spreader y salida del AGV.'
+        caption: '<strong>Demo Principal — Carga Estándar + Turbulencia:</strong> Descarga completa desde buque hacia AGV, Twist-Lock confirmado, retracción del spreader y salida autónoma del camión.'
       },
-      side: {
+      fragile: {
         type: 'video',
-        src: 'outputs/web_trained_side_profile.mp4',
-        caption: '<strong>Perfil Lateral Físico:</strong> Evita el muro de contenedores de 7.2 m en el buque y cancela la oscilación del péndulo antes de descender sobre el camión eléctrico autónomo.'
+        src: 'outputs/web_case_fragile_continuous.mp4',
+        caption: '<strong>Caso Vidrio Frágil (15 t) + Viento Continuo:</strong> Política RL adapta sus aceleraciones por debajo de 1.6 m/s² para preservar la integridad del vidrio durante todo el traslado y descenso.'
+      },
+      liquid: {
+        type: 'video',
+        src: 'outputs/web_case_liquid_variable.mp4',
+        caption: '<strong>Caso Tanque Líquido ISO-Tank (24 t) + Viento Variable Rotativo:</strong> Amortiguación simultánea del péndulo y del oleaje interno (slosh) mientras el viento cambia de dirección.'
+      },
+      empty: {
+        type: 'video',
+        src: 'outputs/web_case_empty_turbulent.mp4',
+        caption: '<strong>Caso Contenedor Vacío (4.8 t) + Ráfagas Fuertes:</strong> Compensación eólica activa sobre carga ultraligera (~4x más deriva lateral por viento costero).'
       },
       chart: {
         type: 'chart',
-        caption: '<strong>Dashboard Científico MuJoCo PPO:</strong> Evolución de recompensa (-162.9 a +217.2), curva de éxito Twist-Lock (hasta 72.5%), reducción de balanceo y comparativa de 3 controladores. Clic en la imagen para ampliar.'
+        caption: '<strong>Dashboard Científico MuJoCo PPO:</strong> Curvas de aprendizaje, Eficacia Real de Descarga, Integridad de Carga y Matriz de Desempeño por escenario. Clic en la imagen para ampliar.'
       }
     };
+
+    // Auto-load real benchmark metrics from outputs/benchmark_summary.json if served over HTTP
+    fetch('outputs/benchmark_summary.json')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (!data || !data.benchmark || !data.benchmark.ppo) return;
+        const ppo = data.benchmark.ppo;
+        const pid = data.benchmark.naive;
+        document.getElementById('m-succ-val').textContent = Math.round(ppo.success_rate_pct) + '%';
+        document.getElementById('m-succ-sub').textContent = `PPO vs ${Math.round(pid.success_rate_pct)}% PID (${ppo.episodes} eps)`;
+        if (ppo.mean_integrity_pct !== undefined) {
+          document.getElementById('m-int-val').textContent = ppo.mean_integrity_pct.toFixed(1) + '%';
+        }
+        const swayRed = pid.mean_max_sway_deg > 0 ? Math.round((1 - ppo.mean_max_sway_deg / pid.mean_max_sway_deg) * 100) : 75;
+        document.getElementById('m-sway-val').textContent = `-${swayRed}%`;
+        document.getElementById('m-sway-sub').textContent = `${ppo.mean_max_sway_deg.toFixed(1)}° PPO vs ${pid.mean_max_sway_deg.toFixed(1)}° PID`;
+        document.getElementById('m-col-val').textContent = ppo.collision_rate_pct.toFixed(1) + '%';
+      })
+      .catch(() => {});
 
     window.selectTheaterTab = (tabKey) => {
       currentTab = tabKey;
@@ -1173,27 +1358,21 @@
     };
 
     window.expandCurrentStage = () => {
-      if (THEATER_TABS[currentTab].type === 'chart') {
-        openChartLightbox();
-      } else {
+      if (THEATER_TABS[currentTab].type === 'chart') openChartLightbox();
+      else {
         const vid = document.getElementById('theater-video');
         if (vid.requestFullscreen) vid.requestFullscreen();
       }
     };
 
-    window.openChartLightbox = () => {
-      document.getElementById('chart-lightbox').classList.add('open');
-    };
-
+    window.openChartLightbox = () => document.getElementById('chart-lightbox').classList.add('open');
     window.closeChartLightbox = () => {
       document.getElementById('chart-lightbox').classList.remove('open');
       document.getElementById('lightbox-img').classList.remove('zoomed');
       document.getElementById('btn-zoom-toggle').textContent = 'Zoom 1.45x';
     };
-
     window.toggleChartZoom = () => {
-      const img = document.getElementById('lightbox-img');
-      const zoomed = img.classList.toggle('zoomed');
+      const zoomed = document.getElementById('lightbox-img').classList.toggle('zoomed');
       document.getElementById('btn-zoom-toggle').textContent = zoomed ? 'Ajustar a Pantalla' : 'Zoom 1.45x';
     };
 
@@ -1202,13 +1381,8 @@
       document.getElementById('results-modal').classList.toggle('open', open);
       container.style.visibility = open ? 'hidden' : 'visible';
       const vid = document.getElementById('theater-video');
-      if (open) {
-        selectTheaterTab(currentTab);
-      } else {
-        vid.pause();
-        closeChartLightbox();
-        lastT = performance.now();
-      }
+      if (open) selectTheaterTab(currentTab);
+      else { vid.pause(); closeChartLightbox(); lastT = performance.now(); }
     };
 
     window.addEventListener('keydown', (e) => {
@@ -1218,19 +1392,24 @@
         else toggleModal(false);
       } else if (e.key === '1') selectTheaterTab('compare');
       else if (e.key === '2') selectTheaterTab('hero');
-      else if (e.key === '3') selectTheaterTab('side');
-      else if (e.key === '4') selectTheaterTab('chart');
+      else if (e.key === '3') selectTheaterTab('fragile');
+      else if (e.key === '4') selectTheaterTab('liquid');
+      else if (e.key === '5') selectTheaterTab('empty');
+      else if (e.key === '6') selectTheaterTab('chart');
     });
 
     window.resetEpisode = (randomize = true) => {
-      state.gx = randomize ? (Math.random() * 6.5 - 3.25) : -2.6;
+      state.gx = randomize ? (Math.random() * 6.4 - 3.2) : -2.4;
       state.ty = -9.5; state.L = 12.2;
       state.vx = 0; state.vy = 0; state.vL = 0;
       state.tx = 0.025; state.wtx = 0; state.ty_ang = -0.02; state.wty = 0;
-      state.targetX = randomize ? (Math.random() * 7.0 - 3.5) : 2.4;
+      state.targetX = randomize ? (Math.random() * 6.8 - 3.4) : 2.2;
       state.targetY = 10.5;
-      state.windAngle = randomize ? Math.random() * Math.PI * 2 : 0.72;
       state.windGustX = 0; state.windGustY = 0; state.gustBoost = 0;
+      state.sloshX = 0; state.sloshY = 0; state.sloshVx = 0; state.sloshVy = 0;
+      state.prevContX = state.gx; state.prevContY = state.ty; state.prevContZ = 5.5;
+      state.contVx = 0; state.contVy = 0; state.contVz = 0;
+      state.accX = 0; state.accY = 0; state.accZ = 0; state.accMag = 0; state.integrity = 100.0;
       state.simTime = 0; state.maxSwayDeg = 0; state.lockSteps = 0;
       state.locked = false; state.departT = 0; state.pidPhase = 'lift';
       state.swayHist = [];
@@ -1239,6 +1418,49 @@
     };
 
     function stepPhysics(dt) {
+      if (!Number.isFinite(dt) || dt < 1e-4) return;
+      const cfg = CARGO_PROFILES[cargoKey];
+      const massTons = cfg.mass;
+
+      // Compute multi-regime wind vector even during departure so streamlines stay alive
+      state.gustBoost = Math.max(0, state.gustBoost - 0.55 * dt);
+      const baseAngleRad = (windAngleDeg * Math.PI) / 180;
+      const baseF = 0.014 * windSetting * windSetting * cfg.windScale * (1.0 + state.gustBoost);
+      let wx = 0, wy = 0;
+
+      if (windRegime === 'calm') {
+        wx = 0.15 * baseF * Math.cos(baseAngleRad);
+        wy = 0.15 * baseF * Math.sin(baseAngleRad);
+      } else if (windRegime === 'continuous') {
+        const rip = 1.0 + 0.06 * Math.sin(0.5 * state.simTime);
+        wx = baseF * rip * Math.cos(baseAngleRad);
+        wy = baseF * rip * Math.sin(baseAngleRad);
+      } else if (windRegime === 'variable') {
+        const rotAng = baseAngleRad + 0.28 * state.simTime + 0.45 * Math.sin(0.4 * state.simTime);
+        const mod = 0.65 + 0.55 * Math.sin(0.6 * state.simTime);
+        wx = baseF * mod * Math.cos(rotAng);
+        wy = baseF * mod * Math.sin(rotAng);
+      } else {
+        // Turbulent Ornstein-Uhlenbeck gusts
+        const sigma = 2.6 * (windSetting / 13.0);
+        state.windGustX += -0.65 * state.windGustX * dt + sigma * Math.sqrt(dt) * (Math.random() * 2 - 1) * 1.4;
+        state.windGustY += -0.65 * state.windGustY * dt + sigma * Math.sqrt(dt) * (Math.random() * 2 - 1) * 1.4;
+        wx = baseF * Math.cos(baseAngleRad) + state.windGustX + 1.4 * Math.sin(1.05 * state.simTime);
+        wy = baseF * Math.sin(baseAngleRad) + state.windGustY + 1.4 * Math.cos(0.82 * state.simTime);
+      }
+
+      state.curWindX = THREE.MathUtils.clamp(wx, -8.5, 8.5);
+      state.curWindY = THREE.MathUtils.clamp(wy, -8.5, 8.5);
+      const windMagKn = Math.hypot(state.curWindX, state.curWindY);
+      const windSpeedMs = Math.sqrt(windMagKn / 0.014);
+      state.curWindDeg = ((Math.atan2(state.curWindY, state.curWindX) * 180) / Math.PI + 360) % 360;
+
+      if (windMagKn > 0.04) {
+        windArrow.setDirection(new THREE.Vector3(state.curWindX, 0, state.curWindY).normalize());
+        windArrow.setLength(Math.min(5.6, 1.0 + windMagKn * 0.62), 0.85, 0.52);
+        windArrow.setColor(windRegime === 'turbulent' && windMagKn > 3.2 ? 0xd97706 : 0x2563eb);
+      }
+
       if (state.locked) {
         state.departT += dt;
         state.L = Math.max(5.5, state.L - 2.8 * dt);
@@ -1251,18 +1473,6 @@
       }
 
       state.simTime += dt;
-      state.gustBoost = Math.max(0, state.gustBoost - 0.55 * dt);
-
-      const baseF = 0.014 * windSetting * windSetting * (1.0 + state.gustBoost);
-      const wx = baseF * Math.cos(state.windAngle) + 1.4 * Math.sin(0.75 * state.simTime) * (windSetting / 14);
-      const wy = baseF * Math.sin(state.windAngle) + 1.4 * Math.cos(0.58 * state.simTime) * (windSetting / 14);
-      const windMagKn = Math.hypot(wx, wy);
-
-      if (windMagKn > 0.05) {
-        windArrow.setDirection(new THREE.Vector3(wx, 0, wy).normalize());
-        windArrow.setLength(Math.min(5.5, 1.0 + windMagKn * 0.65), 0.85, 0.52);
-      }
-
       const pivotZ = 20.8;
       const contX = state.gx + state.L * Math.sin(state.tx);
       const contY = state.ty + state.L * Math.sin(state.ty_ang);
@@ -1270,60 +1480,108 @@
       const dXY = Math.hypot(contX - state.targetX, contY - state.targetY);
 
       let cmdVx = 0, cmdVy = 0, cmdVL = 0;
+      // Cargo-aware acceleration ceiling for RL vs reckless full throttle for Naive PID
+      const rlAccelCap = cfg.fragility > 0.7 ? 0.95 : (cfg.sloshGain > 0.5 ? 1.45 : 2.8);
+
       if (mode === 'rl') {
-        const windLeanX = -wx / (massTons * 9.81);
-        const windLeanY = -wy / (massTons * 9.81);
+        const windLeanX = -state.curWindX / (massTons * 9.81);
+        const windLeanY = -state.curWindY / (massTons * 9.81);
         const ex = state.targetX - state.gx;
         const ey = state.targetY - state.ty;
         const zDes = contY < 0.2 ? 9.8 : (dXY > 2.2 ? 4.5 + Math.min(1, (dXY - 2.2) / 8) * 5.3 : 1.65);
+        const vScale = cfg.fragility > 0.7 ? 0.58 : (cfg.sloshGain > 0.5 ? 0.74 : 1.0);
 
-        cmdVx = THREE.MathUtils.clamp(0.72 * ex + 10.5 * (state.tx - windLeanX) + 5.8 * state.wtx - 0.12 * state.vx, -3.5, 3.5);
-        cmdVy = THREE.MathUtils.clamp(0.68 * ey + 11.2 * (state.ty_ang - windLeanY) + 6.4 * state.wty - 0.10 * state.vy, -5.5, 5.5);
-        if (contY < -4.5 && zBot < 8.4) cmdVy = Math.min(cmdVy, 0.6);
-        cmdVL = THREE.MathUtils.clamp(1.6 * (zBot - zDes), -3.5, 3.5);
+        cmdVx = THREE.MathUtils.clamp((0.68 * ex + 10.5 * (state.tx - windLeanX) + 5.8 * state.wtx - 0.14 * state.vx), -3.5 * vScale, 3.5 * vScale);
+        cmdVy = THREE.MathUtils.clamp((0.64 * ey + 11.2 * (state.ty_ang - windLeanY) + 6.4 * state.wty - 0.12 * state.vy), -5.5 * vScale, 5.5 * vScale);
+        if (contY < -4.5 && zBot < 8.4) cmdVy = Math.min(cmdVy, 0.5);
+        const maxDesc = cfg.fragility > 0.7 ? 1.2 : 3.2;
+        cmdVL = THREE.MathUtils.clamp(1.25 * (zBot - zDes), -2.6 * vScale, maxDesc);
       } else {
         if (state.pidPhase === 'lift') {
           cmdVL = -3.4;
           if (zBot > 9.4) state.pidPhase = 'move';
         } else if (state.pidPhase === 'move') {
-          cmdVx = THREE.MathUtils.clamp(1.1 * (state.targetX - state.gx), -3.5, 3.5);
-          cmdVy = THREE.MathUtils.clamp(1.1 * (state.targetY - state.ty), -5.5, 5.5);
+          cmdVx = THREE.MathUtils.clamp(1.2 * (state.targetX - state.gx), -3.5, 3.5);
+          cmdVy = THREE.MathUtils.clamp(1.2 * (state.targetY - state.ty), -5.5, 5.5);
           if (Math.hypot(state.targetX - state.gx, state.targetY - state.ty) < 0.35) state.pidPhase = 'lower';
         } else {
-          cmdVx = THREE.MathUtils.clamp(1.1 * (state.targetX - state.gx), -3.5, 3.5);
-          cmdVy = THREE.MathUtils.clamp(1.1 * (state.targetY - state.ty), -5.5, 5.5);
-          cmdVL = THREE.MathUtils.clamp(1.3 * (zBot - 1.65), -2.8, 3.0);
+          cmdVx = THREE.MathUtils.clamp(1.2 * (state.targetX - state.gx), -3.5, 3.5);
+          cmdVy = THREE.MathUtils.clamp(1.2 * (state.targetY - state.ty), -5.5, 5.5);
+          cmdVL = THREE.MathUtils.clamp(1.4 * (zBot - 1.65), -2.8, 3.2);
         }
       }
 
-      const ax = THREE.MathUtils.clamp((cmdVx - state.vx) * 2.8, -2.8, 2.8);
-      const ay = THREE.MathUtils.clamp((cmdVy - state.vy) * 3.4, -4.6, 4.6);
-      const aL = THREE.MathUtils.clamp((cmdVL - state.vL) * 4.5, -5.0, 5.0);
+      const maxAx = mode === 'rl' ? rlAccelCap : 3.8;
+      const maxAy = mode === 'rl' ? rlAccelCap * 1.08 : 5.4;
+      const maxAL = mode === 'rl' ? (cfg.fragility > 0.7 ? 0.95 : 3.2) : 4.6;
+      const ax = THREE.MathUtils.clamp((cmdVx - state.vx) * 2.6, -maxAx, maxAx);
+      const ay = THREE.MathUtils.clamp((cmdVy - state.vy) * 3.0, -maxAy, maxAy);
+      const aL = THREE.MathUtils.clamp((cmdVL - state.vL) * 3.2, -maxAL, maxAL);
+
       state.vx += ax * dt; state.vy += ay * dt; state.vL += aL * dt;
       state.gx = THREE.MathUtils.clamp(state.gx + state.vx * dt, -7.2, 7.2);
       state.ty = THREE.MathUtils.clamp(state.ty + state.vy * dt, -13.0, 14.0);
       state.L = THREE.MathUtils.clamp(state.L + state.vL * dt, 3.8, 16.05);
 
+      // Internal Liquid Slosh Oscillator
+      let sloshFx = 0, sloshFy = 0;
+      if (cfg.sloshGain > 0) {
+        const wn = 2.4, zeta = 0.18;
+        const sax = -state.accX - 2 * zeta * wn * state.sloshVx - wn * wn * state.sloshX;
+        const say = -state.accY - 2 * zeta * wn * state.sloshVy - wn * wn * state.sloshY;
+        state.sloshVx = THREE.MathUtils.clamp(state.sloshVx + sax * dt, -5, 5);
+        state.sloshVy = THREE.MathUtils.clamp(state.sloshVy + say * dt, -5, 5);
+        state.sloshX = THREE.MathUtils.clamp(state.sloshX + state.sloshVx * dt, -2.5, 2.5);
+        state.sloshY = THREE.MathUtils.clamp(state.sloshY + state.sloshVy * dt, -2.5, 2.5);
+        const eqM = 0.28 * massTons * cfg.sloshGain;
+        sloshFx = THREE.MathUtils.clamp(eqM * wn * wn * state.sloshX * 0.18, -6, 6);
+        sloshFy = THREE.MathUtils.clamp(eqM * wn * wn * state.sloshY * 0.18, -6, 6);
+      }
+
+      // Spherical Pendulum with Coriolis, Wind Drag & Slosh Force
       const g = 9.81, damp = 0.055;
       const effL = Math.max(4.0, state.L + 1.5);
       const alphaX = -(g / effL) * Math.sin(state.tx) - (ax / effL) * Math.cos(state.tx)
-        - (2 * state.vL / effL) * state.wtx - damp * state.wtx + (wx / (massTons * effL));
+        - (2 * state.vL / effL) * state.wtx - damp * state.wtx + ((state.curWindX + sloshFx) / (massTons * effL));
       const alphaY = -(g / effL) * Math.sin(state.ty_ang) - (ay / effL) * Math.cos(state.ty_ang)
-        - (2 * state.vL / effL) * state.wty - damp * state.wty + (wy / (massTons * effL));
+        - (2 * state.vL / effL) * state.wty - damp * state.wty + ((state.curWindY + sloshFy) / (massTons * effL));
       state.wtx += alphaX * dt; state.wty += alphaY * dt;
       state.tx = THREE.MathUtils.clamp(state.tx + state.wtx * dt, -0.7, 0.7);
       state.ty_ang = THREE.MathUtils.clamp(state.ty_ang + state.wty * dt, -0.7, 0.7);
+
+      // Live container accelerometer & Cargo Integrity monitoring
+      const newCx = state.gx + state.L * Math.sin(state.tx);
+      const newCy = state.ty + state.L * Math.sin(state.ty_ang);
+      const newCz = pivotZ - state.L * Math.cos(state.tx) * Math.cos(state.ty_ang) - 3.10;
+      const nvx = (newCx - state.prevContX) / dt;
+      const nvy = (newCy - state.prevContY) / dt;
+      const nvz = (newCz - state.prevContZ) / dt;
+      if (state.simTime > 0.15) {
+        const rax = (nvx - state.contVx) / dt;
+        const ray = (nvy - state.contVy) / dt;
+        const raz = (nvz - state.contVz) / dt;
+        state.accX = 0.85 * state.accX + 0.15 * rax;
+        state.accY = 0.85 * state.accY + 0.15 * ray;
+        state.accZ = 0.85 * state.accZ + 0.15 * raz;
+        state.accMag = Math.hypot(state.accX, state.accY, state.accZ);
+        if (state.accMag > cfg.maxAccel) {
+          const exAcc = state.accMag - cfg.maxAccel;
+          state.integrity = Math.max(0, state.integrity - (3.5 + 8.0 * cfg.fragility) * exAcc * dt);
+        }
+      }
+      state.contVx = nvx; state.contVy = nvy; state.contVz = nvz;
+      state.prevContX = newCx; state.prevContY = newCy; state.prevContZ = newCz;
 
       const swayDeg = Math.hypot(state.tx, state.ty_ang) * (180 / Math.PI);
       state.maxSwayDeg = Math.max(state.maxSwayDeg, swayDeg);
       state.swayHist.push(swayDeg);
       if (state.swayHist.length > 140) state.swayHist.shift();
 
-      const inLock = dXY < 0.50 && zBot >= 1.50 && zBot <= 2.12 && swayDeg < 3.0;
+      const inLock = dXY < 0.75 && zBot >= 1.50 && zBot <= 2.25 && swayDeg < 3.6;
       if (inLock) state.lockSteps++; else state.lockSteps = Math.max(0, state.lockSteps - 1);
 
       const pill = document.getElementById('phase-pill');
-      if (state.lockSteps >= 18) {
+      if (state.lockSteps >= 16) {
         state.locked = true;
         activeCont.visible = false; stripe.visible = false; deliveredContainer.visible = true;
         beaconMat.color.setHex(0x16a34a); beaconMat.emissive.setHex(0x16a34a);
@@ -1341,24 +1599,66 @@
         pill.className = 'phase-pill';
       }
 
+      // Update DOM Telemetry
       const swayEl = document.getElementById('kpi-sway');
       swayEl.textContent = swayDeg.toFixed(2) + '°';
-      swayEl.className = 'kpi-val ' + (swayDeg < 3.0 ? 'good' : swayDeg < 7.0 ? 'warn' : 'bad');
+      swayEl.className = 'kpi-val ' + (swayDeg < 3.6 ? 'good' : swayDeg < 7.5 ? 'warn' : 'bad');
+
       document.getElementById('kpi-err').textContent = Math.round(dXY * 100) + ' cm';
-      document.getElementById('kpi-maxsway').textContent = state.maxSwayDeg.toFixed(2) + '°';
+
+      const accEl = document.getElementById('kpi-acc');
+      accEl.textContent = state.accMag.toFixed(2) + ' m/s²';
+      accEl.className = 'kpi-val ' + (state.accMag <= cfg.maxAccel ? 'good' : 'bad');
+
+      const intEl = document.getElementById('kpi-integrity');
+      intEl.textContent = Math.round(state.integrity) + '%';
+      intEl.className = 'kpi-val ' + (state.integrity >= 90 ? 'good' : state.integrity >= 70 ? 'warn' : 'bad');
+
+      document.getElementById('kpi-wind-now').textContent = `${windSpeedMs.toFixed(1)} m/s | ${degToCompass(state.curWindDeg)} (${windRegime.toUpperCase()})`;
+      const sloshPct = Math.min(100, Math.round((Math.hypot(state.sloshX, state.sloshY) / 1.8) * 100));
+      document.getElementById('kpi-slosh').textContent = sloshPct + '%';
+      document.getElementById('slosh-bar').style.width = sloshPct + '%';
+
       document.getElementById('kpi-time').textContent = state.simTime.toFixed(1) + ' s';
-      document.getElementById('kpi-wind-now').textContent = windMagKn.toFixed(1) + ' kN';
-      const pct = Math.min(100, Math.round((state.lockSteps / 18) * 100));
+      const pct = Math.min(100, Math.round((state.lockSteps / 16) * 100));
       document.getElementById('kpi-lock-pct').textContent = pct + '%';
       document.getElementById('lock-bar').style.width = pct + '%';
       drawSparkline();
+    }
+
+    function updateWindStreamlines(dt) {
+      if (!Number.isFinite(dt) || dt < 1e-4) return;
+      const mag = Math.hypot(state.curWindX, state.curWindY);
+      const dx = mag > 0.05 ? state.curWindX / mag : Math.cos((windAngleDeg * Math.PI) / 180);
+      const dz = mag > 0.05 ? state.curWindY / mag : Math.sin((windAngleDeg * Math.PI) / 180);
+      const yaw = Math.atan2(-dz, dx);
+      const speed = Math.max(2.2, mag * 4.2);
+      const len = Math.min(5.2, 1.3 + mag * 0.65);
+
+      streamMat.color.setHex(windRegime === 'turbulent' && mag > 3.2 ? 0xf59e0b : (windRegime === 'variable' ? 0x60a5fa : 0xf1f5f9));
+      streamMat.opacity = windRegime === 'calm' ? 0.16 : Math.min(0.58, 0.25 + mag * 0.07);
+
+      for (let i = 0; i < STREAM_COUNT; i++) {
+        const s = streamSeeds[i];
+        const turb = windRegime === 'turbulent' ? Math.sin(state.simTime * 4.5 + s.phase) * 0.45 : 0;
+        s.x += (dx * speed * s.speedScale - dz * turb) * dt;
+        s.z += (dz * speed * s.speedScale + dx * turb) * dt;
+        if (s.x > 17) s.x -= 34; else if (s.x < -17) s.x += 34;
+        if (s.z > 18) s.z -= 34; else if (s.z < -16) s.z += 34;
+
+        const yWave = s.y + (windRegime === 'turbulent' ? Math.sin(state.simTime * 3 + s.phase) * 0.35 : 0);
+        const m = streamMeshes[i];
+        m.position.set(s.x, yWave, s.z);
+        m.rotation.set(0, yaw, 0);
+        m.scale.set(len, 1, 1);
+      }
     }
 
     function drawSparkline() {
       const cvs = document.getElementById('sparkline');
       const ctx = cvs.getContext('2d');
       ctx.clearRect(0, 0, cvs.width, cvs.height);
-      const ySafe = cvs.height - (3.0 / 18.0) * cvs.height;
+      const ySafe = cvs.height - (3.6 / 18.0) * cvs.height;
       ctx.strokeStyle = 'rgba(34, 197, 94, 0.45)'; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(0, ySafe); ctx.lineTo(cvs.width, ySafe); ctx.stroke();
       ctx.setLineDash([]);
@@ -1391,14 +1691,21 @@
       });
     }
 
-    resetEpisode(false);
-    let lastT = performance.now();
+    setWindDir(45);
+    setCargo('estandar');
+    syncVisuals();
+    updateWindStreamlines(0.016);
+    renderer.render(scene, camera);
+
+    let lastT = null;
     function animate(now) {
       requestAnimationFrame(animate);
-      if (isModalOpen) return;
-      const dt = Math.min(0.05, (now - lastT) / 1000);
+      if (isModalOpen) { lastT = null; return; }
+      const rawDt = lastT === null ? 0.016 : (now - lastT) / 1000;
       lastT = now;
+      const dt = Math.max(0.004, Math.min(0.05, Number.isFinite(rawDt) ? rawDt : 0.016));
       for (let s = 0; s < 3; s++) stepPhysics(dt / 3);
+      updateWindStreamlines(dt);
       syncVisuals();
       controls.update();
       renderer.render(scene, camera);

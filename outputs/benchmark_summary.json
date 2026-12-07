@@ -1,36 +1,114 @@
 {
-  "train_seconds": 250.7,
-  "device": "cpu",
+  "train_seconds": 347.7,
+  "best_checkpoint_step": 280000,
   "benchmark": {
     "random": {
       "controller": "random",
-      "episodes": 12,
-      "mean_reward": -73.18,
+      "episodes": 15,
+      "mean_reward": -299.28,
       "success_rate_pct": 0.0,
+      "mean_integrity_pct": 0.0,
       "collision_rate_pct": 100.0,
-      "mean_max_sway_deg": 6.72,
-      "mean_final_error_cm": 2088.8,
-      "mean_cycle_time_s": 4.6
+      "mean_max_sway_deg": 6.59,
+      "mean_peak_accel_ms2": 4.31,
+      "mean_final_error_cm": 1974.5,
+      "mean_cycle_time_s": 6.59
     },
     "naive": {
       "controller": "naive",
-      "episodes": 12,
-      "mean_reward": -774.07,
-      "success_rate_pct": 0.0,
+      "episodes": 15,
+      "mean_reward": -924.36,
+      "success_rate_pct": 6.7,
+      "mean_integrity_pct": 63.8,
       "collision_rate_pct": 0.0,
-      "mean_max_sway_deg": 44.38,
-      "mean_final_error_cm": 249.2,
-      "mean_cycle_time_s": 22.5
+      "mean_max_sway_deg": 41.99,
+      "mean_peak_accel_ms2": 7.8,
+      "mean_final_error_cm": 236.2,
+      "mean_cycle_time_s": 28.61
     },
     "ppo": {
       "controller": "ppo",
-      "episodes": 15,
-      "mean_reward": 217.16,
-      "success_rate_pct": 60.0,
+      "episodes": 25,
+      "mean_reward": 358.99,
+      "success_rate_pct": 88.0,
+      "mean_integrity_pct": 96.1,
       "collision_rate_pct": 0.0,
-      "mean_max_sway_deg": 11.04,
-      "mean_final_error_cm": 105.6,
-      "mean_cycle_time_s": 17.04
+      "mean_max_sway_deg": 11.84,
+      "mean_peak_accel_ms2": 5.14,
+      "mean_final_error_cm": 61.8,
+      "mean_cycle_time_s": 19.42
     }
-  }
+  },
+  "scenarios": [
+    {
+      "controller": "ppo",
+      "episodes": 8,
+      "mean_reward": 503.99,
+      "success_rate_pct": 100.0,
+      "mean_integrity_pct": 99.5,
+      "collision_rate_pct": 0.0,
+      "mean_max_sway_deg": 12.44,
+      "mean_peak_accel_ms2": 5.47,
+      "mean_final_error_cm": 69.4,
+      "mean_cycle_time_s": 13.09,
+      "id": "estandar_continuo",
+      "label": "Estandar\nViento Continuo"
+    },
+    {
+      "controller": "ppo",
+      "episodes": 8,
+      "mean_reward": 454.08,
+      "success_rate_pct": 100.0,
+      "mean_integrity_pct": 91.7,
+      "collision_rate_pct": 0.0,
+      "mean_max_sway_deg": 10.51,
+      "mean_peak_accel_ms2": 5.12,
+      "mean_final_error_cm": 65.1,
+      "mean_cycle_time_s": 17.39,
+      "id": "vidrio_continuo",
+      "label": "Vidrio Fragil\nViento Continuo"
+    },
+    {
+      "controller": "ppo",
+      "episodes": 8,
+      "mean_reward": 439.62,
+      "success_rate_pct": 100.0,
+      "mean_integrity_pct": 94.2,
+      "collision_rate_pct": 0.0,
+      "mean_max_sway_deg": 11.41,
+      "mean_peak_accel_ms2": 5.57,
+      "mean_final_error_cm": 60.1,
+      "mean_cycle_time_s": 17.88,
+      "id": "liquido_variable",
+      "label": "Liquido ISO-Tank\nViento Variable"
+    },
+    {
+      "controller": "ppo",
+      "episodes": 8,
+      "mean_reward": 123.31,
+      "success_rate_pct": 75.0,
+      "mean_integrity_pct": 94.9,
+      "collision_rate_pct": 0.0,
+      "mean_max_sway_deg": 14.4,
+      "mean_peak_accel_ms2": 4.34,
+      "mean_final_error_cm": 76.2,
+      "mean_cycle_time_s": 22.94,
+      "id": "espumoso_turbulento",
+      "label": "Espumoso Ligero\nTurbulento"
+    },
+    {
+      "controller": "ppo",
+      "episodes": 8,
+      "mean_reward": 456.51,
+      "success_rate_pct": 100.0,
+      "mean_integrity_pct": 99.8,
+      "collision_rate_pct": 0.0,
+      "mean_max_sway_deg": 13.87,
+      "mean_peak_accel_ms2": 4.56,
+      "mean_final_error_cm": 68.2,
+      "mean_cycle_time_s": 17.36,
+      "id": "vacio_turbulento",
+      "label": "Vacio (4.8t)\nRafagas Fuertes"
+    }
+  ]
 }
