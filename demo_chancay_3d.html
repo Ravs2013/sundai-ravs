@@ -216,17 +216,45 @@
       background: #1d4ed8;
     }
 
-    .btn.results-cta {
-      background: #132238;
-      border: 1px solid rgba(59, 130, 246, 0.55);
-      color: #dbeafe;
-      padding: 9px 10px;
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
-    .btn.results-cta:hover {
-      background: #1b3152;
-      border-color: #60a5fa;
+    .btn.cta-main {
+      background: #2563eb;
+      border: 1px solid #60a5fa;
       color: #ffffff;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 9px 16px;
+      border-radius: 7px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn.cta-main:hover {
+      background: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
+    .btn.back-3d {
+      background: #2563eb;
+      border: 1px solid #60a5fa;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 7px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn.back-3d:hover {
+      background: #1d4ed8;
+      border-color: #93c5fd;
     }
 
     .btn.sm {
@@ -666,7 +694,10 @@
         <p>Gemelo Digital 3D | Viento Costero Multi-Régimen con Flujo Visible + Física por Tipo de Carga + Control Anti-Sway RL</p>
       </div>
     </div>
-    <div id="phase-pill" class="phase-pill">INICIALIZANDO</div>
+    <div class="topbar-right">
+      <button class="btn cta-main" onclick="toggleModal(true)">Ver Resultados del Entrenamiento</button>
+      <div id="phase-pill" class="phase-pill">INICIALIZANDO</div>
+    </div>
   </div>
 
   <!-- Left Control Panel -->
@@ -742,12 +773,12 @@
     </div>
 
     <div class="grid-2">
-      <button class="btn primary" onclick="resetEpisode(true)">Nuevo Ciclo</button>
+      <button class="btn" onclick="resetEpisode(true)">Nuevo Ciclo</button>
       <button class="btn" onclick="triggerGust()">Inyectar Ráfaga</button>
     </div>
 
-    <button class="btn results-cta" onclick="toggleModal(true)">
-      Resultados Entrenamiento MuJoCo
+    <button class="btn cta-main" style="width:100%; padding:10px 12px;" onclick="toggleModal(true)">
+      Ver Resultados del Entrenamiento
     </button>
   </div>
 
@@ -819,7 +850,7 @@
           <h2>Evidencia Experimental — Entrenamiento Physical AI PPO en MuJoCo (Megapuerto de Chancay)</h2>
           <p>Validación física 3D multi-escenario: 5 tipos de carga x 4 regímenes de viento costero del Pacífico</p>
         </div>
-        <button class="btn" onclick="toggleModal(false)">Volver al 3D</button>
+        <button class="btn back-3d" onclick="toggleModal(false)">&larr; Volver al Simulador 3D</button>
       </div>
 
       <!-- Verified MuJoCo Benchmark KPI Strip (auto-syncs from outputs/benchmark_summary.json if available) -->
